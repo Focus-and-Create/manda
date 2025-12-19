@@ -108,3 +108,37 @@ function renderFinalMandal() {
         container.appendChild(section);
     }
 }
+
+/* 이미지 다운로드 */
+function downloadImage() {
+    const mandalTable = document.getElementById('final-mandal');
+    
+    // html2canvas 라이브러리 동적 로드
+    if (!window.html2canvas) {
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        script.onload = () => {
+            captureAndDownload(mandalTable);
+        };
+        document.head.appendChild(script);
+    } else {
+        captureAndDownload(mandalTable);
+    }
+}
+
+function captureAndDownload(element) {
+    html2canvas(element, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        logging: false
+    }).then(canvas => {
+        const link = document.createElement('a');
+        const fileName = `만다라트_${mandalData.center || '플래너'}_${new Date().toISOString().slice(0,10)}.png`;
+        link.download = fileName;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }).catch(err => {
+        alert('이미지 생성 중 오류가 발생했습니다.');
+        console.error(err);
+    });
+}

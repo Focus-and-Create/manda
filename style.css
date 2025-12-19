@@ -110,12 +110,19 @@ h1 { color: white; }
 
 /* 표를 화면 안에 강제로 맞춤 */
 .mandal-table {
-    width: min(80vw, 60vh);
-    height: min(80vw, 60vh);
+    width: min(680px, 63vh);
+    height: min(680px, 63vh);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    gap: 4px;
 }
+
+
+
+
+
+
+
 
 /* 만다라 내부 */
 .mandal-section {
@@ -135,6 +142,10 @@ h1 { color: white; }
     text-align: center;
     font-size: 10px;
     aspect-ratio: 1;
+    word-break: break-all;
+    overflow: hidden;
+    padding: 4px;
+    line-height: 1.2;
 }
 
 .mandal-cell.core {
@@ -234,7 +245,7 @@ h1 { color: white; }
 .detail-view {
     flex-direction: row;
     gap: 30px;
-    align-items: flex-start !important;
+    align-items: center !important;
 }
 
 .detail-left {
@@ -280,4 +291,15 @@ h1 { color: white; }
 .topic-item.active {
     color: #ff9a9e;
     font-weight: 600;
+}
+
+/* 2단계 표 위치 1단계랑 동일하게 */
+#step2 .main-grid {
+    margin: 0 auto;
+}
+
+
+/* 2단계 표만 정확히 중앙 정렬 */
+#step2 .detail-right .main-grid {
+    margin: 0 auto !important;
 }
