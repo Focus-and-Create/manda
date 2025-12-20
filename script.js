@@ -1,5 +1,5 @@
 const mandalData = {
-    center: '',
+    center: '2026',
     topics: Array(8).fill(''),
     details: Array(8).fill(null).map(() => Array(8).fill(''))
 };
@@ -16,10 +16,6 @@ function showStep(step) {
 function goToStep1() { showStep(1); }
 
 function goToStep2() {
-    if (!mandalData.center) {
-        alert('핵심 목표를 입력해주세요');
-        return;
-    }
     showStep(2);
     renderTopicButtons();
     selectTopic(0);
