@@ -35,6 +35,79 @@ function goToStep2() {
 function goToStep3() {
     showStep(3);
     renderFinalMandal();
+    applyCurrentColors();
+}
+
+// 현재 선택된 색상들을 다시 적용
+function applyCurrentColors() {
+    const coreText = document.getElementById('color-core-text')?.value;
+    const topicText = document.getElementById('color-topic-text')?.value;
+    const detailText = document.getElementById('color-detail-text')?.value;
+    const core = document.getElementById('color-core')?.value;
+    const topic = document.getElementById('color-topic')?.value;
+    const border = document.getElementById('color-border')?.value;
+    const divider = document.getElementById('color-divider')?.value;
+    const detail = document.getElementById('color-detail')?.value;
+    const radius = document.getElementById('border-radius')?.value;
+    const gap = document.getElementById('cell-gap')?.value;
+    
+    if (coreText) {
+        document.querySelectorAll('.mandal-cell.core').forEach(cell => {
+            cell.style.color = coreText;
+        });
+    }
+    
+    if (topicText) {
+        document.querySelectorAll('.mandal-cell.topic').forEach(cell => {
+            cell.style.color = topicText;
+        });
+    }
+    
+    if (detailText) {
+        document.querySelectorAll('.mandal-cell:not(.core):not(.topic)').forEach(cell => {
+            cell.style.color = detailText;
+        });
+    }
+    
+    if (core) {
+        document.querySelectorAll('.mandal-cell.core').forEach(cell => {
+            cell.style.backgroundColor = core;
+        });
+    }
+    
+    if (topic) {
+        document.querySelectorAll('.mandal-cell.topic').forEach(cell => {
+            cell.style.backgroundColor = topic;
+        });
+    }
+    
+    if (border) {
+        document.querySelectorAll('.mandal-section').forEach(section => {
+            section.style.borderColor = border;
+        });
+    }
+    
+    if (divider) {
+        document.querySelectorAll('.mandal-section').forEach(section => {
+            section.style.background = divider;
+        });
+    }
+    
+    if (detail) {
+        document.querySelectorAll('.mandal-cell:not(.core):not(.topic)').forEach(cell => {
+            cell.style.backgroundColor = detail;
+        });
+    }
+    
+    if (radius) {
+        document.querySelectorAll('.mandal-section').forEach(section => {
+            section.style.borderRadius = radius + 'px';
+        });
+    }
+    
+    if (gap) {
+        document.getElementById('final-mandal').style.gap = gap + 'px';
+    }
 }
 
 /* STEP 1 - 주제 입력 */
