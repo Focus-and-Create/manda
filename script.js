@@ -5,6 +5,55 @@ const mandalData = {
 };
 
 let currentTopicIndex = 0;
+let isStep0Complete = true; // 기본값 "2026"이 있으므로 처음부터 활성화
+
+// Step 0 완료 여부 확인
+function checkStep0Complete() {
+    const mainGoal = document.getElementById('main-goal').value.trim();
+    return mainGoal.length > 0;
+}
+
+// 단계 표시기 클릭 핸들러
+function handleStepClick(stepNumber) {
+    // Step 0 완료되지 않았으면 이동 불가
+    if (!isStep0Complete && stepNumber > 0) {
+        alert('핵심 목표를 먼저 입력해주세요!');
+        return;
+    }
+    
+    // 각 단계로 이동
+    switch(stepNumber) {
+        case 0:
+            goToStep0();
+            break;
+        case 1:
+            goToStep1();
+            break;
+        case 2:
+            goToStep2();
+            break;
+        case 3:
+            goToStep3();
+            break;
+    }
+}
+
+// 단계 표시기 활성화 상태 업데이트
+function updateStepIndicators() {
+    const indicators = document.querySelectorAll('.step-indicator .step');
+    indicators.forEach((indicator, index) => {
+        if (isStep0Complete || index === 0) {
+            indicator.classList.add('clickable');
+            indicator.style.cursor = 'pointer';
+            indicator.style.opacity = '1';
+        } else {
+            indicator.classList.remove('clickable');
+            indicator.style.cursor = 'not-allowed';
+            indicator.style.opacity = '0.5';
+        }
+    });
+}
+
 
 function showStep(step) {
     document.querySelectorAll('.step-view').forEach(v => v.classList.remove('active'));
@@ -21,6 +70,11 @@ function goToStep1() {
     // step0에서 입력한 핵심 목표를 mandalData에 저장
     const mainGoal = document.getElementById('main-goal').value.trim() || '2026';
     mandalData.center = mainGoal;
+    
+    // Step 0 완료 플래그 설정
+    isStep0Complete = true;
+    updateStepIndicators();
+    
     // step1의 중앙 디스플레이 업데이트
     document.getElementById('center-goal-display').textContent = mainGoal;
     showStep(1); 
@@ -518,3 +572,15 @@ function renderTopicButtons() {
         list.appendChild(item);
     }
 }
+
+// 페이지 로드 시 단계 표시기 클릭 이벤트 및 초기 상태 설정
+document.addEventListener('DOMContentLoaded', () => {
+    // 단계 표시기 클릭 이벤트 등록
+    document.getElementById('step0-indicator').addEventListener('click', () => handleStepClick(0));
+    document.getElementById('step1-indicator').addEventListener('click', () => handleStepClick(1));
+    document.getElementById('step2-indicator').addEventListener('click', () => handleStepClick(2));
+    document.getElementById('step3-indicator').addEventListener('click', () => handleStepClick(3));
+    
+    // 초기 상태 업데이트
+    updateStepIndicators();
+});
