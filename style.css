@@ -648,3 +648,12 @@ h1 { color: white; }
 .result-right h3 {
     display: none;
 }
+
+/* 1, 2번 페이지 좌우 반전 */
+#step1 {
+    flex-direction: row-reverse !important;
+}
+
+#step2 {
+    flex-direction: row-reverse !important;
+}
