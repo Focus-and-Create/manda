@@ -315,37 +315,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-/* 테마 프리셋 - 칸 구분선 포함 */
+
+/* 구분선 색상 변경 */
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('color-divider')?.addEventListener('input', (e) => {
+        document.querySelectorAll('.mandal-section').forEach(section => {
+            section.style.background = e.target.value;
+        });
+    });
+});
+/* 테마 프리셋 - 10개 테마 */
 function applyTheme(theme) {
     const themes = {
-        "matcha": {
-            core: "#88b04b",
-            topic: "#d4edda",
-            border: "#88b04b",
-            detail: "#f1f8f4",
-            divider: "#c8e6c9"
-        },
-        "blue": {
-            core: "#4a90e2",
-            topic: "#d6e9f8",
-            border: "#4a90e2",
-            detail: "#f0f7ff",
-            divider: "#bbdefb"
-        },
-        "rainbow": {
-            core: "#ff6b9d",
-            topic: "#ffd93d",
-            border: "#6bcf7f",
-            detail: "#b4a7d6",
-            divider: "#ffb3d9"
-        },
-        "pastel": {
-            core: "#ffb3ba",
-            topic: "#bae1ff",
-            border: "#ffdfba",
-            detail: "#ffffba",
-            divider: "#ffd4d4"
-        }
+        "pink": { core: "#ff9a9e", topic: "#fff0f5", border: "#ff9a9e", detail: "#ffffff", divider: "#ffd1dc" },
+        "matcha": { core: "#88b04b", topic: "#d4edda", border: "#88b04b", detail: "#f1f8f4", divider: "#c8e6c9" },
+        "blue": { core: "#4a90e2", topic: "#d6e9f8", border: "#4a90e2", detail: "#f0f7ff", divider: "#bbdefb" },
+        "rainbow": { core: "#ff6b9d", topic: "#ffd93d", border: "#6bcf7f", detail: "#b4a7d6", divider: "#ffb3d9" },
+        "pastel": { core: "#ffb3ba", topic: "#bae1ff", border: "#ffdfba", detail: "#ffffba", divider: "#ffd4d4" },
+        "purple": { core: "#9b59b6", topic: "#e8daef", border: "#9b59b6", detail: "#f4ecf7", divider: "#d7bde2" },
+        "sunset": { core: "#ff7675", topic: "#fab1a0", border: "#ff7675", detail: "#ffeaa7", divider: "#ffcccc" },
+        "ocean": { core: "#00b894", topic: "#81ecec", border: "#00b894", detail: "#dfe6e9", divider: "#74b9ff" },
+        "mono": { core: "#2d3436", topic: "#dfe6e9", border: "#636e72", detail: "#f5f6fa", divider: "#b2bec3" },
+        "honey": { core: "#fdcb6e", topic: "#ffeaa7", border: "#fdcb6e", detail: "#fff9e6", divider: "#ffe0a3" }
     };
     
     const t = themes[theme];
@@ -372,11 +363,48 @@ function applyTheme(theme) {
     }
 }
 
-/* 구분선 색상 변경 */
-document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('color-divider')?.addEventListener('input', (e) => {
-        document.querySelectorAll('.mandal-section').forEach(section => {
-            section.style.background = e.target.value;
-        });
+/* 모서리 둥글기 적용시 셀도 둥글게 */
+document.getElementById('border-radius')?.addEventListener('input', (e) => {
+    const value = e.target.value + 'px';
+    document.getElementById('radius-value').textContent = value;
+    document.querySelectorAll('.mandal-section').forEach(section => {
+        section.style.borderRadius = value;
+    });
+    document.querySelectorAll('.mandal-cell').forEach(cell => {
+        cell.style.borderRadius = Math.max(0, e.target.value - 2) + 'px';
     });
 });
+/* STEP 2 - 주제 목록 렌더링 (빈 주제도 번호 표시, 수정 가능) */
+function renderTopicButtons() {
+    const list = document.getElementById('topic-list');
+    list.innerHTML = '';
+    
+    for (let i = 0; i < 8; i++) {
+        const item = document.createElement('div');
+        item.className = 'topic-item';
+        if (mandalData.topics[i]) {
+            item.classList.add('filled');
+        }
+        
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'topic-input';
+        input.value = mandalData.topics[i] || '';
+        input.placeholder = `주제 ${i + 1}`;
+        input.dataset.index = i;
+        
+        input.addEventListener('input', (e) => {
+            mandalData.topics[i] = e.target.value;
+            if (e.target.value) {
+                item.classList.add('filled');
+            } else {
+                item.classList.remove('filled');
+            }
+        });
+        
+        input.addEventListener('click', () => selectTopic(i));
+        
+        item.appendChild(input);
+        list.appendChild(item);
+    }
+}
