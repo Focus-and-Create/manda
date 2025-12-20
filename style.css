@@ -291,13 +291,13 @@ h1 {
 
 .result-right .button-group {
     gap: 8px;
-    margin-top: 20px;
+    padding-top: 10px;
 }
 
 .result-right .btn {
     width: 100%;
     font-size: 13px;
-    padding: 9px 12px;
+    padding: 10px 12px;
     white-space: nowrap;
 }
 
@@ -422,6 +422,10 @@ h1 {
 /* ========================================
    Step 3 - 커스터마이징 패널
 ======================================== */
+.result-right {
+    justify-content: space-between; /* 커스터마이징 요소 위, 버튼 아래 */
+}
+
 .theme-presets {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
