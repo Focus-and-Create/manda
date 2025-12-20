@@ -241,7 +241,26 @@ function addTopic(topic) {
 
 /* 스타일 커스터마이징 */
 document.addEventListener('DOMContentLoaded', () => {
-    // 색상 변경
+    // 글씨 색상 변경
+    document.getElementById('color-core-text')?.addEventListener('input', (e) => {
+        document.querySelectorAll('.mandal-cell.core').forEach(cell => {
+            cell.style.color = e.target.value;
+        });
+    });
+
+    document.getElementById('color-topic-text')?.addEventListener('input', (e) => {
+        document.querySelectorAll('.mandal-cell.topic').forEach(cell => {
+            cell.style.color = e.target.value;
+        });
+    });
+
+    document.getElementById('color-detail-text')?.addEventListener('input', (e) => {
+        document.querySelectorAll('.mandal-cell:not(.core):not(.topic)').forEach(cell => {
+            cell.style.color = e.target.value;
+        });
+    });
+
+    // 배경 색상 변경
     document.getElementById('color-core')?.addEventListener('input', (e) => {
         document.querySelectorAll('.mandal-cell.core').forEach(cell => {
             cell.style.backgroundColor = e.target.value;
@@ -279,6 +298,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // 스타일 초기화
 function resetStyle() {
+    document.getElementById("color-core-text").value = "#ffffff";
+    document.getElementById("color-topic-text").value = "#ff6b9d";
+    document.getElementById("color-detail-text").value = "#666666";
     document.getElementById("color-core").value = "#ff9a9e";
     document.getElementById("color-topic").value = "#fff0f5";
     document.getElementById("color-border").value = "#ff9a9e";
@@ -289,12 +311,15 @@ function resetStyle() {
     
     document.querySelectorAll(".mandal-cell.core").forEach(cell => {
         cell.style.backgroundColor = "#ff9a9e";
+        cell.style.color = "#ffffff";
     });
     document.querySelectorAll(".mandal-cell.topic").forEach(cell => {
         cell.style.backgroundColor = "#fff0f5";
+        cell.style.color = "#ff6b9d";
     });
     document.querySelectorAll(".mandal-cell:not(.core):not(.topic)").forEach(cell => {
         cell.style.backgroundColor = "#ffffff";
+        cell.style.color = "#666666";
     });
     document.querySelectorAll(".mandal-section").forEach(section => {
         section.style.borderColor = "#ff9a9e";
@@ -327,20 +352,23 @@ document.addEventListener('DOMContentLoaded', () => {
 /* 테마 프리셋 - 10개 테마 */
 function applyTheme(theme) {
     const themes = {
-        "pink": { core: "#ff9a9e", topic: "#fff0f5", border: "#ff9a9e", detail: "#ffffff", divider: "#ffd1dc" },
-        "matcha": { core: "#88b04b", topic: "#d4edda", border: "#88b04b", detail: "#f1f8f4", divider: "#c8e6c9" },
-        "blue": { core: "#4a90e2", topic: "#d6e9f8", border: "#4a90e2", detail: "#f0f7ff", divider: "#bbdefb" },
-        "rainbow": { core: "#ff6b9d", topic: "#ffd93d", border: "#6bcf7f", detail: "#b4a7d6", divider: "#ffb3d9" },
-        "pastel": { core: "#ffb3ba", topic: "#bae1ff", border: "#ffdfba", detail: "#ffffba", divider: "#ffd4d4" },
-        "purple": { core: "#9b59b6", topic: "#e8daef", border: "#9b59b6", detail: "#f4ecf7", divider: "#d7bde2" },
-        "sunset": { core: "#ff7675", topic: "#fab1a0", border: "#ff7675", detail: "#ffeaa7", divider: "#ffcccc" },
-        "ocean": { core: "#00b894", topic: "#81ecec", border: "#00b894", detail: "#dfe6e9", divider: "#74b9ff" },
-        "mono": { core: "#2d3436", topic: "#dfe6e9", border: "#636e72", detail: "#f5f6fa", divider: "#b2bec3" },
-        "honey": { core: "#fdcb6e", topic: "#ffeaa7", border: "#fdcb6e", detail: "#fff9e6", divider: "#ffe0a3" }
+        "pink": { core: "#ff9a9e", topic: "#fff0f5", border: "#ff9a9e", detail: "#ffffff", divider: "#ffd1dc", coreText: "#ffffff", topicText: "#ff6b9d", detailText: "#666666" },
+        "matcha": { core: "#88b04b", topic: "#d4edda", border: "#88b04b", detail: "#f1f8f4", divider: "#c8e6c9", coreText: "#ffffff", topicText: "#6b8e3f", detailText: "#666666" },
+        "blue": { core: "#4a90e2", topic: "#d6e9f8", border: "#4a90e2", detail: "#f0f7ff", divider: "#bbdefb", coreText: "#ffffff", topicText: "#3d7ac7", detailText: "#666666" },
+        "rainbow": { core: "#ff6b9d", topic: "#ffd93d", border: "#6bcf7f", detail: "#b4a7d6", divider: "#ffb3d9", coreText: "#ffffff", topicText: "#d4a017", detailText: "#ffffff" },
+        "pastel": { core: "#ffb3ba", topic: "#bae1ff", border: "#ffdfba", detail: "#ffffba", divider: "#ffd4d4", coreText: "#ff6b9d", topicText: "#4a90e2", detailText: "#666666" },
+        "purple": { core: "#9b59b6", topic: "#e8daef", border: "#9b59b6", detail: "#f4ecf7", divider: "#d7bde2", coreText: "#ffffff", topicText: "#7d3c98", detailText: "#666666" },
+        "sunset": { core: "#ff7675", topic: "#fab1a0", border: "#ff7675", detail: "#ffeaa7", divider: "#ffcccc", coreText: "#ffffff", topicText: "#d63031", detailText: "#666666" },
+        "ocean": { core: "#00b894", topic: "#81ecec", border: "#00b894", detail: "#dfe6e9", divider: "#74b9ff", coreText: "#ffffff", topicText: "#00896a", detailText: "#666666" },
+        "mono": { core: "#2d3436", topic: "#dfe6e9", border: "#636e72", detail: "#f5f6fa", divider: "#b2bec3", coreText: "#ffffff", topicText: "#2d3436", detailText: "#2d3436" },
+        "honey": { core: "#fdcb6e", topic: "#ffeaa7", border: "#fdcb6e", detail: "#fff9e6", divider: "#ffe0a3", coreText: "#8b6914", topicText: "#b89730", detailText: "#666666" }
     };
     
     const t = themes[theme];
     if (t) {
+        document.getElementById("color-core-text").value = t.coreText;
+        document.getElementById("color-topic-text").value = t.topicText;
+        document.getElementById("color-detail-text").value = t.detailText;
         document.getElementById("color-core").value = t.core;
         document.getElementById("color-topic").value = t.topic;
         document.getElementById("color-border").value = t.border;
@@ -349,9 +377,11 @@ function applyTheme(theme) {
         
         document.querySelectorAll(".mandal-cell.core").forEach(cell => {
             cell.style.backgroundColor = t.core;
+            cell.style.color = t.coreText;
         });
         document.querySelectorAll(".mandal-cell.topic").forEach(cell => {
             cell.style.backgroundColor = t.topic;
+            cell.style.color = t.topicText;
         });
         document.querySelectorAll(".mandal-section").forEach(section => {
             section.style.borderColor = t.border;
@@ -359,6 +389,7 @@ function applyTheme(theme) {
         });
         document.querySelectorAll(".mandal-cell:not(.core):not(.topic)").forEach(cell => {
             cell.style.backgroundColor = t.detail;
+            cell.style.color = t.detailText;
         });
     }
 }

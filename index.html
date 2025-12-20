@@ -118,7 +118,22 @@
 
                 <div class="color-row">
                     <div class="customize-section">
-                        <label>핵심 목표</label>
+                        <label>핵심 글씨</label>
+                        <input type="color" id="color-core-text" value="#ffffff">
+                    </div>
+                    <div class="customize-section">
+                        <label>주제 글씨</label>
+                        <input type="color" id="color-topic-text" value="#ff6b9d">
+                    </div>
+                    <div class="customize-section">
+                        <label>세부 글씨</label>
+                        <input type="color" id="color-detail-text" value="#666666">
+                    </div>
+                </div>
+
+                <div class="color-row">
+                    <div class="customize-section">
+                        <label>핵심 배경</label>
                         <input type="color" id="color-core" value="#ff9a9e">
                     </div>
                     <div class="customize-section">
@@ -137,21 +152,22 @@
                         <input type="color" id="color-divider" value="#ffd1dc">
                     </div>
                     <div class="customize-section">
-                        <label>세부계획</label>
+                        <label>세부 배경</label>
                         <input type="color" id="color-detail" value="#ffffff">
                     </div>
                 </div>
 
-                <div class="customize-section">
-                    <label>모서리 둥글기</label>
-                    <input type="range" id="border-radius" min="0" max="20" value="0">
-                    <span id="radius-value">0px</span>
-                </div>
-
-                <div class="customize-section">
-                    <label>셀 간격</label>
-                    <input type="range" id="cell-gap" min="1" max="10" value="4">
-                    <span id="gap-value">4px</span>
+                <div class="color-row">
+                    <div class="customize-section">
+                        <label>모서리 둥글기</label>
+                        <input type="range" id="border-radius" min="0" max="20" value="0">
+                        <span id="radius-value">0px</span>
+                    </div>
+                    <div class="customize-section">
+                        <label>셀 간격</label>
+                        <input type="range" id="cell-gap" min="1" max="10" value="4">
+                        <span id="gap-value">4px</span>
+                    </div>
                 </div>
 
                 <button class="btn btn-secondary" onclick="resetStyle()">초기화</button>
