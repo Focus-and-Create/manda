@@ -461,3 +461,190 @@ h1 { color: white; }
     font-size: 0.95em !important;
     margin-bottom: 10px !important;
 }
+
+/* 3단계 좌우 레이아웃 */
+
+
+
+
+.result-right h3 {
+    color: #ff9a9e;
+    font-size: 1.2em;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.customize-section {
+    margin-bottom: 12px;
+}
+
+.customize-section label {
+    display: block;
+    color: #666;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.customize-section input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: 2px solid #ff9a9e;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.customize-section input[type="range"] {
+    width: calc(100% - 50px);
+    margin-right: 10px;
+}
+
+.customize-section span {
+    color: #ff9a9e;
+    font-weight: 600;
+    font-size: 14px;
+}
+/* 3단계 좌우 레이아웃 수정 */
+.result-view {
+    flex-direction: row !important;
+    gap: 30px;
+}
+
+.result-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-right {
+    flex: 0 0 280px;
+    padding: 20px;
+    background: #fff0f5;
+    border-radius: 15px;
+    overflow-y: auto;
+}
+
+
+/* 3단계 표 크기 확대 */
+#step3 .mandal-table {
+    width: min(750px, 70vh) !important;
+    height: min(750px, 70vh) !important;
+}
+
+/* result-right 버튼 스타일 */
+.result-right .button-group {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.result-right .button-group .btn {
+    width: 100%;
+}
+
+/* 커스터마이징 패널 컴팩트하게 */
+.customize-section {
+    margin-bottom: 15px;
+}
+
+.customize-section label {
+    display: block;
+    color: #666;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.customize-section input[type="color"] {
+    width: 100%;
+    height: 35px;
+    border: 2px solid #ff9a9e;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.customize-section input[type="range"] {
+    width: calc(100% - 45px);
+    margin-right: 8px;
+}
+
+.customize-section span {
+    color: #ff9a9e;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-block;
+    width: 35px;
+}
+
+/* 버튼 폰트 크기 조정 */
+.result-right .btn {
+    font-size: 13px;
+    padding: 9px 12px;
+    white-space: nowrap;
+}
+
+.result-right .button-group {
+    gap: 8px;
+}
+
+/* 색상 버튼 2개씩 가로 배치 */
+.color-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.color-row .customize-section {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* 색상 버튼 테두리 제거 */
+.customize-section input[type="color"] {
+    width: 100%;
+    height: 35px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* 테마 프리셋 버튼 */
+.theme-presets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.theme-btn {
+    padding: 10px 8px;
+    border: 2px solid #ff9a9e;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.theme-btn:hover {
+    background: #fff0f5;
+}
+
+/* result-right 스크롤 제거 및 조정 */
+.result-right {
+    flex: 0 0 280px;
+    padding: 15px;
+    background: #fff0f5;
+    border-radius: 15px;
+    overflow-y: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.result-right h3 {
+    display: none;
+}

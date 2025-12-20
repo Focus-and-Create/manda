@@ -32,8 +32,8 @@
                     <div class="goal-chips">
                         <span class="goal-chip" onclick="addTopic('규칙적 운동')">규칙적 운동</span>
                         <span class="goal-chip" onclick="addTopic('영어 공부')">영어 공부</span>
-                        <span class="goal-chip" onclick="addTopic('독서')">독서</span>
-                        <span class="goal-chip" onclick="addTopic('재테크')">재테크</span>
+                        <span class="goal-chip" onclick="addTopic('독서하기')">독서하기</span>
+                        <span class="goal-chip" onclick="addTopic('저축하기')">저축하기</span>
                         <span class="goal-chip" onclick="addTopic('인간관계')">인간관계</span>
                         <span class="goal-chip" onclick="addTopic('자격증')">자격증</span>
                         <span class="goal-chip" onclick="addTopic('건강검진')">건강검진</span>
@@ -88,16 +88,65 @@
 
         <!-- STEP 3 -->
         <div id="step3" class="step-view result-view">
-
-            <div class="mandal-wrapper">
-                <div class="mandal-table" id="final-mandal"></div>
+            <div class="result-left">
+                <div class="mandal-wrapper">
+                    <div class="mandal-table" id="final-mandal"></div>
+                </div>
             </div>
 
-            <div class="button-group">
-                <button class="btn btn-secondary" onclick="goToStep2()">← 수정</button>
-                <button class="btn btn-primary" onclick="downloadImage()">이미지 저장</button>
+            <div class="result-right">
+                <div class="theme-presets">
+                    <button class="theme-btn" onclick="applyTheme('matcha')">🍵 맛차</button>
+                    <button class="theme-btn" onclick="applyTheme('blue')">💙 블루</button>
+                    <button class="theme-btn" onclick="applyTheme('rainbow')">🌈 무지개</button>
+                    <button class="theme-btn" onclick="applyTheme('pastel')">🎀 파스텔</button>
+                </div>
+
+                <div class="color-row">
+                    <div class="customize-section">
+                        <label>핵심 목표</label>
+                        <input type="color" id="color-core" value="#ff9a9e">
+                    </div>
+                    <div class="customize-section">
+                        <label>주제 배경</label>
+                        <input type="color" id="color-topic" value="#fff0f5">
+                    </div>
+                </div>
+
+                <div class="color-row">
+                    <div class="customize-section">
+                        <label>테두리</label>
+                        <input type="color" id="color-border" value="#ff9a9e">
+                    </div>
+                    <div class="customize-section">
+                        <label>구분선</label>
+                        <input type="color" id="color-divider" value="#ffd1dc">
+                    </div>
+                    <div class="customize-section">
+                        <label>세부계획</label>
+                        <input type="color" id="color-detail" value="#ffffff">
+                    </div>
+                </div>
+
+                <div class="customize-section">
+                    <label>모서리 둥글기</label>
+                    <input type="range" id="border-radius" min="0" max="20" value="0">
+                    <span id="radius-value">0px</span>
+                </div>
+
+                <div class="customize-section">
+                    <label>셀 간격</label>
+                    <input type="range" id="cell-gap" min="1" max="10" value="4">
+                    <span id="gap-value">4px</span>
+                </div>
+
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 10px;" onclick="resetStyle()">초기화</button>
+
+                <div class="button-group" style="margin-top: 20px;">
+                    <button class="btn btn-secondary" onclick="goToStep2()">← 이전</button>
+                    <button class="btn btn-primary" onclick="downloadImage()">이미지 저장</button>
+                </div>
             </div>
-        </div>
 
     </div>
 </div>

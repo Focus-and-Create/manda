@@ -238,3 +238,145 @@ function addTopic(topic) {
         }
     }
 }
+
+/* 스타일 커스터마이징 */
+document.addEventListener('DOMContentLoaded', () => {
+    // 색상 변경
+    document.getElementById('color-core')?.addEventListener('input', (e) => {
+        document.querySelectorAll('.mandal-cell.core').forEach(cell => {
+            cell.style.backgroundColor = e.target.value;
+        });
+    });
+
+    document.getElementById('color-topic')?.addEventListener('input', (e) => {
+        document.querySelectorAll('.mandal-cell.topic').forEach(cell => {
+            cell.style.backgroundColor = e.target.value;
+        });
+    });
+
+    document.getElementById('color-border')?.addEventListener('input', (e) => {
+        document.querySelectorAll('.mandal-section').forEach(section => {
+            section.style.borderColor = e.target.value;
+        });
+    });
+
+    // 모서리 둥글기
+    document.getElementById('border-radius')?.addEventListener('input', (e) => {
+        const value = e.target.value + 'px';
+        document.getElementById('radius-value').textContent = value;
+        document.querySelectorAll('.mandal-section').forEach(section => {
+            section.style.borderRadius = value;
+        });
+    });
+
+    // 셀 간격
+    document.getElementById('cell-gap')?.addEventListener('input', (e) => {
+        const value = e.target.value + 'px';
+        document.getElementById('gap-value').textContent = value;
+        document.getElementById('final-mandal').style.gap = value;
+    });
+});
+
+// 스타일 초기화
+function resetStyle() {
+    document.getElementById("color-core").value = "#ff9a9e";
+    document.getElementById("color-topic").value = "#fff0f5";
+    document.getElementById("color-border").value = "#ff9a9e";
+    document.getElementById("color-divider").value = "#ffd1dc";
+    document.getElementById("color-detail").value = "#ffffff";
+    document.getElementById("border-radius").value = "0";
+    document.getElementById("cell-gap").value = "4";
+    
+    document.querySelectorAll(".mandal-cell.core").forEach(cell => {
+        cell.style.backgroundColor = "#ff9a9e";
+    });
+    document.querySelectorAll(".mandal-cell.topic").forEach(cell => {
+        cell.style.backgroundColor = "#fff0f5";
+    });
+    document.querySelectorAll(".mandal-cell:not(.core):not(.topic)").forEach(cell => {
+        cell.style.backgroundColor = "#ffffff";
+    });
+    document.querySelectorAll(".mandal-section").forEach(section => {
+        section.style.borderColor = "#ff9a9e";
+        section.style.background = "#ffd1dc";
+        section.style.borderRadius = "0px";
+    });
+    document.getElementById("final-mandal").style.gap = "4px";
+    document.getElementById("radius-value").textContent = "0px";
+    document.getElementById("gap-value").textContent = "4px";
+}
+
+/* 세부계획 색상 변경 */
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('color-detail')?.addEventListener('input', (e) => {
+        document.querySelectorAll('.mandal-cell:not(.core):not(.topic)').forEach(cell => {
+            cell.style.backgroundColor = e.target.value;
+        });
+    });
+});
+
+/* 테마 프리셋 - 칸 구분선 포함 */
+function applyTheme(theme) {
+    const themes = {
+        "matcha": {
+            core: "#88b04b",
+            topic: "#d4edda",
+            border: "#88b04b",
+            detail: "#f1f8f4",
+            divider: "#c8e6c9"
+        },
+        "blue": {
+            core: "#4a90e2",
+            topic: "#d6e9f8",
+            border: "#4a90e2",
+            detail: "#f0f7ff",
+            divider: "#bbdefb"
+        },
+        "rainbow": {
+            core: "#ff6b9d",
+            topic: "#ffd93d",
+            border: "#6bcf7f",
+            detail: "#b4a7d6",
+            divider: "#ffb3d9"
+        },
+        "pastel": {
+            core: "#ffb3ba",
+            topic: "#bae1ff",
+            border: "#ffdfba",
+            detail: "#ffffba",
+            divider: "#ffd4d4"
+        }
+    };
+    
+    const t = themes[theme];
+    if (t) {
+        document.getElementById("color-core").value = t.core;
+        document.getElementById("color-topic").value = t.topic;
+        document.getElementById("color-border").value = t.border;
+        document.getElementById("color-divider").value = t.divider;
+        document.getElementById("color-detail").value = t.detail;
+        
+        document.querySelectorAll(".mandal-cell.core").forEach(cell => {
+            cell.style.backgroundColor = t.core;
+        });
+        document.querySelectorAll(".mandal-cell.topic").forEach(cell => {
+            cell.style.backgroundColor = t.topic;
+        });
+        document.querySelectorAll(".mandal-section").forEach(section => {
+            section.style.borderColor = t.border;
+            section.style.background = t.divider;
+        });
+        document.querySelectorAll(".mandal-cell:not(.core):not(.topic)").forEach(cell => {
+            cell.style.backgroundColor = t.detail;
+        });
+    }
+}
+
+/* 구분선 색상 변경 */
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('color-divider')?.addEventListener('input', (e) => {
+        document.querySelectorAll('.mandal-section').forEach(section => {
+            section.style.background = e.target.value;
+        });
+    });
+});
