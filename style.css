@@ -17,7 +17,7 @@
     --border-radius-lg: 15px;
     --border-radius-xl: 20px;
     
-    --panel-width: 260px;
+    --panel-width: 350px; /* 패널 크기 증가 */
     --panel-gap: 30px;
 }
 
@@ -109,7 +109,7 @@ h1 {
     flex-direction: row-reverse; /* 모든 단계 우측에 그리드 */
     gap: var(--panel-gap);
     align-items: flex-start; /* 상단 정렬 */
-    justify-content: space-between; /* 좌우 끝으로 배치 */
+    justify-content: center; /* 중앙 배치 */
     height: 100%;
 }
 
@@ -130,6 +130,10 @@ h1 {
     display: flex;
     flex-direction: column;
     height: var(--grid-size); /* 그리드와 높이 맞춤 */
+    padding: 15px;
+    background: var(--color-primary-light);
+    border-radius: var(--border-radius-lg);
+    overflow-y: auto;
 }
 
 .panel-right,
@@ -140,15 +144,6 @@ h1 {
     display: flex;
     justify-content: center;
     align-items: flex-start; /* 상단 정렬 */
-}
-
-/* Step 3 우측 패널 특수 스타일 */
-.result-right {
-    padding: 15px;
-    background: var(--color-primary-light);
-    border-radius: var(--border-radius-lg);
-    overflow-y: auto;
-    justify-content: flex-start; /* 컨텐츠 상단 정렬 */
 }
 
 /* ========================================
@@ -308,7 +303,6 @@ h1 {
    Step 1 - 가이드 섹션
 ======================================== */
 .guide-section {
-    max-width: 240px;
     justify-content: space-between; /* 컨텐츠를 위아래로 배치 */
 }
 
