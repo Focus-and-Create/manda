@@ -45,8 +45,8 @@ body {
 .container {
     width: 100%;
     max-width: 1200px;
-    height: 100%;
-    padding: 15px;
+    height: auto;
+    padding: 40px 15px;
     display: flex;
     flex-direction: column;
 }
@@ -55,7 +55,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
 }
 
 h1 {
@@ -63,12 +63,12 @@ h1 {
 }
 
 .content {
-    flex: 1;
     background: var(--color-white);
     border-radius: var(--border-radius-xl);
     padding: 15px;
     overflow: hidden;
     display: flex;
+    width: 100%;
 }
 
 /* ========================================
