@@ -13,16 +13,26 @@
     <div class="header-section">
         <h1>만다라트 플래너</h1>
         <div class="step-indicator">
-            <div class="step active" id="step1-indicator">1. 목표 & 주제</div>
-            <div class="step" id="step2-indicator">2. 세부 계획</div>
-            <div class="step" id="step3-indicator">3. 완성!</div>
+            <div class="step active" id="step0-indicator">1. 핵심 목표</div>
+            <div class="step" id="step1-indicator">2. 주제</div>
+            <div class="step" id="step2-indicator">3. 세부 계획</div>
+            <div class="step" id="step3-indicator">4. 완성!</div>
         </div>
     </div>
 
     <div class="content">
 
-        <!-- STEP 1 -->
-        <div id="step1" class="step-view active">
+        <!-- STEP 0 - 핵심 목표만 입력 -->
+        <div id="step0" class="step-view active goal-only-step">
+            <div class="goal-input-wrapper">
+                <h2>2026년, 당신의 핵심 목표는?</h2>
+                <textarea id="main-goal" maxlength="35" placeholder="핵심 목표를 입력하세요">2026</textarea>
+                <button class="btn btn-primary" onclick="goToStep1()">다음 →</button>
+            </div>
+        </div>
+
+        <!-- STEP 1 - 주제 입력 -->
+        <div id="step1" class="step-view">
             <div class="guide-section">
                 <h3>💡 만다라트란?</h3>
                 <p>하나의 목표를 이루기 위한 8가지 주제와 각 주제별 8가지 실행 계획을 세우는 목표 달성 도구입니다.</p>
@@ -50,6 +60,7 @@
                 </div>
 
                 <div class="button-group">
+                    <button class="btn btn-secondary" onclick="goToStep0()">← 이전</button>
                     <button class="btn btn-primary" onclick="goToStep2()">다음 →</button>
                 </div>
             </div>
@@ -59,7 +70,7 @@
                 <div class="cell"><textarea maxlength="35" data-index="1" placeholder="주제 2"></textarea></div>
                 <div class="cell"><textarea maxlength="35" data-index="2" placeholder="주제 3"></textarea></div>
                 <div class="cell"><textarea maxlength="35" data-index="3" placeholder="주제 4"></textarea></div>
-                <div class="cell center"><textarea maxlength="35" data-index="center" placeholder="핵심 목표">2026</textarea></div>
+                <div class="cell center"><div class="center-goal-display" id="center-goal-display">2026</div></div>
                 <div class="cell"><textarea maxlength="35" data-index="4" placeholder="주제 5"></textarea></div>
                 <div class="cell"><textarea maxlength="35" data-index="5" placeholder="주제 6"></textarea></div>
                 <div class="cell"><textarea maxlength="35" data-index="6" placeholder="주제 7"></textarea></div>

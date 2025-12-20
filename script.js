@@ -13,7 +13,18 @@ function showStep(step) {
     document.getElementById(`step${step}-indicator`).classList.add('active');
 }
 
-function goToStep1() { showStep(1); }
+function goToStep0() { 
+    showStep(0); 
+}
+
+function goToStep1() { 
+    // step0에서 입력한 핵심 목표를 mandalData에 저장
+    const mainGoal = document.getElementById('main-goal').value.trim() || '2026';
+    mandalData.center = mainGoal;
+    // step1의 중앙 디스플레이 업데이트
+    document.getElementById('center-goal-display').textContent = mainGoal;
+    showStep(1); 
+}
 
 function goToStep2() {
     showStep(2);
@@ -26,12 +37,11 @@ function goToStep3() {
     renderFinalMandal();
 }
 
-/* STEP 1 */
+/* STEP 1 - 주제 입력 */
 document.querySelectorAll('#step1 textarea').forEach(input => {
     input.addEventListener('input', e => {
         const idx = e.target.dataset.index;
-        if (idx === 'center') mandalData.center = e.target.value;
-        else mandalData.topics[idx] = e.target.value;
+        mandalData.topics[idx] = e.target.value;
     });
 });
 
