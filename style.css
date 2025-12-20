@@ -83,7 +83,7 @@ h1 {
 .step {
     padding: 8px 15px;
     border-radius: var(--border-radius-xl);
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 193, 193, 0.5);
     color: var(--color-white);
     font-weight: 600;
     font-size: 14px;
