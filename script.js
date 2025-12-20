@@ -223,3 +223,18 @@ document.querySelectorAll('.cell textarea').forEach(textarea => {
 window.addEventListener('resize', () => {
     document.querySelectorAll('.cell textarea').forEach(centerTextarea);
 });
+
+/* 추천 주제 클릭시 빈 칸에 하나씩 추가 */
+function addTopic(topic) {
+    // 빈 칸 찾기
+    for (let i = 0; i < 8; i++) {
+        if (!mandalData.topics[i]) {
+            const textarea = document.querySelector(`[data-index="${i}"]`);
+            if (textarea) {
+                textarea.value = topic;
+                mandalData.topics[i] = topic;
+            }
+            break;
+        }
+    }
+}
