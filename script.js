@@ -31,7 +31,7 @@ function goToStep3() {
 }
 
 /* STEP 1 */
-document.querySelectorAll('#step1 input').forEach(input => {
+document.querySelectorAll('#step1 textarea').forEach(input => {
     input.addEventListener('input', e => {
         const idx = e.target.dataset.index;
         if (idx === 'center') mandalData.center = e.target.value;
@@ -65,7 +65,7 @@ function selectTopic(i) {
     });
 }
 
-document.querySelectorAll('#detail-grid input').forEach(input => {
+document.querySelectorAll('#detail-grid textarea').forEach(input => {
     input.addEventListener('input', e => {
         if (e.target.dataset.detail !== 'center') {
             mandalData.details[currentTopicIndex][e.target.dataset.detail] = e.target.value;
@@ -142,3 +142,84 @@ function captureAndDownload(element) {
         console.error(err);
     });
 }
+
+/* 동적 폰트 크기 조절 */
+function adjustInputFont(input) {
+    const length = input.value.length;
+    if (length > 20) input.style.fontSize = '10px';
+    else if (length > 15) input.style.fontSize = '11px';
+    else if (length > 10) input.style.fontSize = '12px';
+    else input.style.fontSize = '14px';
+}
+
+// 1번 input들
+document.querySelectorAll('#step1 textarea').forEach(input => {
+    input.addEventListener('input', function() {
+        adjustInputFont(this);
+    });
+});
+
+// 2번 input들은 렌더링 시 적용
+const originalSelectTopic = selectTopic;
+selectTopic = function(i) {
+    originalSelectTopic(i);
+    document.querySelectorAll('#detail-grid textarea').forEach(input => {
+        input.addEventListener('input', function() {
+            adjustInputFont(this);
+        });
+        adjustInputFont(input);
+    });
+};
+
+/* 최종본 동적 폰트 크기 */
+const originalRenderFinalMandal = renderFinalMandal;
+renderFinalMandal = function() {
+    originalRenderFinalMandal();
+    adjustFinalMandalFonts();
+};
+
+function adjustFinalMandalFonts() {
+    document.querySelectorAll('.mandal-cell').forEach(cell => {
+        const text = cell.textContent;
+        const length = text.length;
+        
+        if (cell.classList.contains('core')) {
+            if (length > 20) cell.style.fontSize = '8px';
+            else if (length > 15) cell.style.fontSize = '9px';
+            else if (length > 10) cell.style.fontSize = '10px';
+            else cell.style.fontSize = '11px';
+        } else if (cell.classList.contains('topic')) {
+            if (length > 20) cell.style.fontSize = '7px';
+            else if (length > 15) cell.style.fontSize = '8px';
+            else if (length > 10) cell.style.fontSize = '9px';
+            else cell.style.fontSize = '10px';
+        } else {
+            if (length > 30) cell.style.fontSize = '6px';
+            else if (length > 20) cell.style.fontSize = '7px';
+            else if (length > 15) cell.style.fontSize = '8px';
+            else cell.style.fontSize = '10px';
+        }
+    });
+}
+
+/* textarea 세로 중앙 정렬 */
+function centerTextarea(textarea) {
+    const cell = textarea.parentElement;
+    const cellHeight = cell.offsetHeight;
+    const textHeight = textarea.scrollHeight;
+    const paddingTop = Math.max(0, (cellHeight - textHeight) / 2);
+    textarea.style.paddingTop = paddingTop + 'px';
+}
+
+document.querySelectorAll('.cell textarea').forEach(textarea => {
+    textarea.addEventListener('input', function() {
+        centerTextarea(this);
+        adjustInputFont(this);
+    });
+    centerTextarea(textarea);
+});
+
+// 윈도우 리사이즈시에도 재조정
+window.addEventListener('resize', () => {
+    document.querySelectorAll('.cell textarea').forEach(centerTextarea);
+});

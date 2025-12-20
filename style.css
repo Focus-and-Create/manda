@@ -89,7 +89,6 @@ h1 { color: white; }
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     min-width: 0;
 }
 
@@ -110,19 +109,12 @@ h1 { color: white; }
 
 /* 표를 화면 안에 강제로 맞춤 */
 .mandal-table {
-    width: min(680px, 63vh);
-    height: min(680px, 63vh);
+    width: min(80vw, 60vh);
+    height: min(80vw, 60vh);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
+    gap: 6px;
 }
-
-
-
-
-
-
-
 
 /* 만다라 내부 */
 .mandal-section {
@@ -142,10 +134,6 @@ h1 { color: white; }
     text-align: center;
     font-size: 10px;
     aspect-ratio: 1;
-    word-break: break-all;
-    overflow: hidden;
-    padding: 4px;
-    line-height: 1.2;
 }
 
 .mandal-cell.core {
@@ -241,6 +229,7 @@ h1 { color: white; }
     background: #ff9a9e;
     color: white;
 }
+
 /* STEP 2 레이아웃 수정 */
 .detail-view {
     flex-direction: row;
@@ -264,11 +253,10 @@ h1 { color: white; }
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start !important;
+    justify-content: center;
     min-width: 0;
 }
 
-/* 주제 목록 스타일 */
 .topic-list {
     list-style: none;
     padding: 0;
@@ -298,8 +286,88 @@ h1 { color: white; }
     margin: 0 auto;
 }
 
-
 /* 2단계 표만 정확히 중앙 정렬 */
 #step2 .detail-right .main-grid {
     margin: 0 auto !important;
+}
+
+/* 만다라트 표 크기 수정 */
+.mandal-table {
+    width: min(680px, 63vh);
+    height: min(680px, 63vh);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.mandal-cell {
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+    aspect-ratio: 1;
+    word-break: break-all;
+    overflow: hidden;
+    padding: 4px;
+    line-height: 1.2;
+    color: #666;
+}
+
+.mandal-cell.core {
+    color: white;
+}
+
+.mandal-cell.topic {
+    color: #ff6b9d;
+}
+
+/* 1,2번 input 텍스트 처리 */
+
+.cell input:focus {
+    white-space: normal;
+    overflow: visible;
+}
+/* input 텍스트 처리 수정 */
+.cell input {
+    border: none;
+    background: transparent;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    text-overflow: clip;
+}
+
+/* textarea 스타일 */
+.cell textarea {
+    border: none;
+    background: transparent;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    resize: none;
+    overflow: hidden;
+    font-family: inherit;
+    padding: 5px;
+    line-height: 1.3;
+}
+
+.cell.center textarea {
+    color: white;
+    font-weight: 700;
+}
+
+/* textarea 세로 중앙 정렬 */
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cell textarea {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
