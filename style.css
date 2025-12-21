@@ -39,7 +39,7 @@ body {
     max-width: 1400px;
     margin: 0 auto;
     padding: 20px;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
@@ -49,6 +49,7 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
+    flex-shrink: 0;
 }
 
 h1 {
@@ -91,21 +92,24 @@ h1 {
     display: flex;
     gap: 20px;
     position: relative;
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 0;
+    max-height: calc(100vh - 120px);
 }
 
 /* ========================================
    81칸 만다라트 그리드
 ======================================== */
 .mandal-container {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
     background: var(--color-white);
     border-radius: var(--border-radius-xl);
     padding: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
 }
 
 .mandal-grid {
@@ -207,7 +211,8 @@ h1 {
    목록 뷰
 ======================================== */
 .list-view {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
     background: var(--color-white);
     border-radius: var(--border-radius-xl);
     padding: 20px;
@@ -329,11 +334,14 @@ h1 {
 ======================================== */
 .design-panel {
     width: 320px;
+    flex-shrink: 0;
     background: var(--color-white);
     border-radius: var(--border-radius-xl);
     padding: 20px;
     display: none; /* 기본 숨김, JS에서 제어 */
     flex-direction: column;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
 }
 
 .panel-content {
