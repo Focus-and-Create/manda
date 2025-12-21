@@ -274,11 +274,16 @@ h1 {
     padding: 20px;
     overflow-y: auto;
     min-height: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .list-content {
     max-width: 800px;
     margin: 0 auto;
+    width: 100%;
+    flex: 1;
+    overflow-y: auto;
 }
 
 .list-section {
@@ -670,31 +675,51 @@ h1 {
 @media (max-width: 1024px) {
     .container {
         min-height: auto !important;
-        height: auto !important;
-        padding: 15px;
+        height: 100vh !important;
+        padding: 10px;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+
+    .header-section {
+        flex-shrink: 0 !important;
+        margin-bottom: 10px;
     }
 
     .main-content {
         flex-direction: column !important;
         max-height: none !important;
-        min-height: auto !important;
+        min-height: 0 !important;
         height: auto !important;
+        flex: 1 !important;
+        overflow: hidden !important;
     }
 
     .mandal-container,
     .list-view {
-        flex: none !important;
+        flex: 1 !important;
         width: 100% !important;
-        height: auto !important;
-        min-height: auto !important;
+        height: 100% !important;
+        min-height: 0 !important;
         max-height: none !important;
-        overflow: visible !important;
-        margin-bottom: 80px;
+        overflow: auto !important;
+        margin-bottom: 0 !important;
+        padding: 10px;
+    }
+
+    .mandal-container {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden !important;
     }
 
     .mandal-grid {
         max-width: 100%;
-        width: 100%;
+        width: calc(100% - 20px);
+        aspect-ratio: 1;
+        flex-shrink: 1;
     }
 
     .design-panel {
@@ -797,7 +822,11 @@ h1 {
     }
 
     .container {
-        padding: 10px;
+        padding: 8px;
+    }
+
+    .header-section {
+        margin-bottom: 8px;
     }
 
     .goal-input-wrapper {
@@ -822,20 +851,16 @@ h1 {
     }
 
     .main-content {
-        gap: 15px;
+        gap: 10px;
     }
 
     .mandal-container {
-        padding: 10px;
-        width: 100% !important;
-        height: auto !important;
+        padding: 8px;
     }
 
     .mandal-grid {
-        max-width: 100%;
-        width: 100%;
+        width: calc(100% - 16px);
         gap: 2px;
-        height: auto;
     }
 
     .mandal-section {
@@ -942,6 +967,7 @@ h1 {
     }
 
     .mandal-grid {
+        width: calc(100% - 12px);
         gap: 1.5px;
     }
 
