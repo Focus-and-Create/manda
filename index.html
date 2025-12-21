@@ -9,111 +9,48 @@
 <body>
 
 <div class="container">
-
     <div class="header-section">
         <h1>만다라트 플래너</h1>
-        <div class="step-indicator">
-            <div class="step active" id="step0-indicator">1. 핵심 목표</div>
-            <div class="step" id="step1-indicator">2. 주제</div>
-            <div class="step" id="step2-indicator">3. 세부 계획</div>
-            <div class="step" id="step3-indicator">4. 디자인 </div>
+        <div class="controls">
+            <button class="icon-btn" id="toggle-view" title="목록 보기">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <button class="icon-btn" id="toggle-design" title="디자인 패널">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v6m0 6v6m8.66-11.66l-4.24 4.24m-4.24 4.24L7.34 19.66M23 12h-6m-6 0H1m19.66 8.66l-4.24-4.24m-4.24-4.24L7.34 7.34"></path>
+                </svg>
+            </button>
         </div>
     </div>
 
-    <div class="content">
-
-        <!-- STEP 0 - 핵심 목표만 입력 -->
-        <div id="step0" class="step-view active goal-only-step">
-            <div class="goal-input-wrapper">
-                <h2>2026년, 당신의 핵심 목표는?</h2>
-                <textarea id="main-goal" maxlength="35" placeholder="핵심 목표를 입력하세요">2026</textarea>
-                <button class="btn btn-primary" onclick="goToStep1()">다음 →</button>
+    <div class="main-content">
+        <!-- 81칸 만다라트 그리드 -->
+        <div class="mandal-container" id="mandal-container">
+            <div class="mandal-grid" id="mandal-grid">
+                <!-- JS에서 동적 생성 -->
             </div>
         </div>
 
-        <!-- STEP 1 - 주제 입력 -->
-        <div id="step1" class="step-view">
-            <div class="guide-section">
-                <h3>💡 만다라트란?</h3>
-                <p>하나의 목표를 이루기 위한 8가지 주제와 각 주제별 8가지 실행 계획을 세우는 목표 달성 도구입니다.</p>
-                
-                <div class="example-goals">
-                    <h4>추천 주제</h4>
-                    <div class="goal-chips">
-                        <span class="goal-chip" onclick="addTopic('규칙적 운동')">규칙적 운동</span>
-                        <span class="goal-chip" onclick="addTopic('영어 공부')">영어 공부</span>
-                        <span class="goal-chip" onclick="addTopic('독서하기')">독서하기</span>
-                        <span class="goal-chip" onclick="addTopic('저축하기')">저축하기</span>
-                        <span class="goal-chip" onclick="addTopic('인간관계')">인간관계</span>
-                        <span class="goal-chip" onclick="addTopic('자격증')">자격증</span>
-                        <span class="goal-chip" onclick="addTopic('건강검진')">건강검진</span>
-                        <span class="goal-chip" onclick="addTopic('취미생활')">취미생활</span>
-                        <span class="goal-chip" onclick="addTopic('업무 스킬')">업무 스킬</span>
-                        <span class="goal-chip" onclick="addTopic('재테크')">재테크</span>
-                        <span class="goal-chip" onclick="addTopic('멘탈 관리')">멘탈 관리</span>
-                        <span class="goal-chip" onclick="addTopic('시간 관리')">시간 관리</span>
-                        <span class="goal-chip" onclick="addTopic('네트워킹')">네트워킹</span>
-                        <span class="goal-chip" onclick="addTopic('자기개발')">자기개발</span>
-                        <span class="goal-chip" onclick="addTopic('커리어')">커리어</span>
-                        <span class="goal-chip" onclick="addTopic('건강한 식단')">건강한 식단</span>
-                    </div>
-                </div>
-
-                <div class="button-group">
-                    <button class="btn btn-secondary" onclick="goToStep0()">← 이전</button>
-                    <button class="btn btn-primary" onclick="goToStep2()">다음 →</button>
-                </div>
-            </div>
-
-            <div class="main-grid">
-                <div class="cell"><textarea maxlength="35" data-index="0" placeholder="주제 1"></textarea></div>
-                <div class="cell"><textarea maxlength="35" data-index="1" placeholder="주제 2"></textarea></div>
-                <div class="cell"><textarea maxlength="35" data-index="2" placeholder="주제 3"></textarea></div>
-                <div class="cell"><textarea maxlength="35" data-index="3" placeholder="주제 4"></textarea></div>
-                <div class="cell center"><div class="center-goal-display" id="center-goal-display">2026</div></div>
-                <div class="cell"><textarea maxlength="35" data-index="4" placeholder="주제 5"></textarea></div>
-                <div class="cell"><textarea maxlength="35" data-index="5" placeholder="주제 6"></textarea></div>
-                <div class="cell"><textarea maxlength="35" data-index="6" placeholder="주제 7"></textarea></div>
-                <div class="cell"><textarea maxlength="35" data-index="7" placeholder="주제 8"></textarea></div>
+        <!-- 목록 뷰 -->
+        <div class="list-view" id="list-view" style="display: none;">
+            <div class="list-content" id="list-content">
+                <!-- JS에서 동적 생성 -->
             </div>
         </div>
 
-        <!-- STEP 2 -->
-        <div id="step2" class="step-view">
-            <div class="detail-left">
-                <h2 id="current-topic-title">주제 선택</h2>
-                <div class="topic-list" id="topic-list"></div>
-                
-                <div class="button-group">
-                    <button class="btn btn-secondary" onclick="goToStep1()">← 이전</button>
-                    <button class="btn btn-primary" onclick="goToStep3()">다음 →</button>
-                </div>
+        <!-- 디자인 패널 -->
+        <div class="design-panel" id="design-panel">
+            <div class="panel-header">
+                <h3>디자인</h3>
+                <button class="close-btn" id="close-design">×</button>
             </div>
 
-            <div class="detail-right">
-                <div class="main-grid" id="detail-grid">
-                    <div class="cell"><textarea maxlength="35" data-detail="0" placeholder="세부 1"></textarea></div>
-                    <div class="cell"><textarea maxlength="35" data-detail="1" placeholder="세부 2"></textarea></div>
-                    <div class="cell"><textarea maxlength="35" data-detail="2" placeholder="세부 3"></textarea></div>
-                    <div class="cell"><textarea maxlength="35" data-detail="3" placeholder="세부 4"></textarea></div>
-                    <div class="cell center"><textarea maxlength="35" data-detail="center" readonly></textarea></div>
-                    <div class="cell"><textarea maxlength="35" data-detail="4" placeholder="세부 5"></textarea></div>
-                    <div class="cell"><textarea maxlength="35" data-detail="5" placeholder="세부 6"></textarea></div>
-                    <div class="cell"><textarea maxlength="35" data-detail="6" placeholder="세부 7"></textarea></div>
-                    <div class="cell"><textarea maxlength="35" data-detail="7" placeholder="세부 8"></textarea></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- STEP 3 -->
-        <div id="step3" class="step-view result-view">
-            <div class="result-left">
-                <div class="mandal-wrapper">
-                    <div class="mandal-table" id="final-mandal"></div>
-                </div>
-            </div>
-
-            <div class="result-right">
+            <div class="panel-content">
                 <div class="theme-presets">
                     <div class="theme-color" style="background: linear-gradient(135deg, #ff9a9e 0%, #fff0f5 50%, #ffd1dc 100%);" onclick="applyTheme('pink')" title="핑크"></div>
                     <div class="theme-color" style="background: linear-gradient(135deg, #88b04b 0%, #d4edda 50%, #c8e6c9 100%);" onclick="applyTheme('matcha')" title="맛차"></div>
@@ -182,17 +119,26 @@
                 </div>
 
                 <button class="btn btn-secondary" onclick="resetStyle()">초기화</button>
-
-                <div class="button-group">
-                    <button class="btn btn-secondary" onclick="goToStep2()">← 이전</button>
-                    <button class="btn btn-primary" onclick="downloadImage()">이미지 저장</button>
-                </div>
+                <button class="btn btn-primary" onclick="downloadImage()">이미지 저장</button>
             </div>
         </div>
-
     </div>
 </div>
 
+<!-- 확대 모달 -->
+<div class="modal" id="zoom-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-title">주제</h3>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+        <div class="modal-grid" id="modal-grid">
+            <!-- JS에서 동적 생성 -->
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

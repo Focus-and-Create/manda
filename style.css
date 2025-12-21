@@ -1,5 +1,5 @@
 /* ========================================
-   CSS 변수 - 테마 시스템
+   CSS 변수
 ======================================== */
 :root {
     --color-primary: #ff9a9e;
@@ -9,16 +9,10 @@
     --color-text: #666;
     --color-white: white;
     
-    --grid-size: min(calc(100vh - 120px), 650px); /* 세로 공간 최대 활용 */
-    --grid-gap: 10px;
-    --cell-border: 2px;
     --border-radius-sm: 8px;
     --border-radius-md: 10px;
     --border-radius-lg: 15px;
     --border-radius-xl: 20px;
-    
-    --panel-width: 350px; /* 패널 크기 증가 */
-    --panel-gap: 30px;
 }
 
 /* ========================================
@@ -33,21 +27,19 @@
 body {
     background: var(--color-bg);
     font-family: Pretendard, -apple-system, sans-serif;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 /* ========================================
-   레이아웃 - 컨테이너
+   컨테이너
 ======================================== */
 .container {
     width: 100%;
-    max-width: 1200px;
-    height: auto;
-    padding: 40px 15px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    height: 100vh;
     display: flex;
     flex-direction: column;
 }
@@ -61,164 +53,68 @@ body {
 
 h1 {
     color: var(--color-white);
+    font-size: 1.8em;
 }
 
-.content {
-    background: var(--color-white);
-    border-radius: var(--border-radius-xl);
-    padding: 15px;
-    overflow: hidden;
-    display: flex;
-    width: 100%;
-}
-
-/* ========================================
-   단계 인디케이터
-======================================== */
-.step-indicator {
+.controls {
     display: flex;
     gap: 10px;
 }
 
-.step {
-    padding: 8px 15px;
-    border-radius: var(--border-radius-xl);
-    background: rgba(255, 193, 193, 0.5);
-    color: var(--color-white);
-    font-weight: 600;
-    font-size: 14px;
-    transition: all 0.2s;
-}
-
-.step.active {
+.icon-btn {
     background: var(--color-white);
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
     color: var(--color-primary);
-    font-weight: 700;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-/* ========================================
-   레이아웃 - 단계별 뷰 (통일된 구조)
-======================================== */
-.step-view {
-    display: none;
-    height: 100%;
-    width: 100%;
+.icon-btn:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
-.step-view.active {
-    display: flex;
-    flex-direction: row-reverse; /* 모든 단계 우측에 그리드 */
-    gap: var(--panel-gap);
-    align-items: flex-start; /* 상단 정렬 */
-    justify-content: center; /* 중앙 배치 */
-    height: 100%;
-    width: 100%;
-}
-
-/* Step 3만 예외적으로 좌우 순서 유지 */
-.result-view.active {
-    flex-direction: row;
-}
-
-/* ========================================
-   공통 패널 - 좌측/우측 (크기 완전 통일)
-======================================== */
-.panel-left,
-.guide-section,
-.detail-left,
-.result-right {
-    flex: 0 0 var(--panel-width);
-    width: var(--panel-width);
-    display: flex;
-    flex-direction: column;
-    height: var(--grid-size); /* 그리드와 높이 맞춤 */
-    padding: 15px;
-    background: var(--color-primary-light);
-    border-radius: var(--border-radius-lg);
-    overflow-y: auto;
-}
-
-.panel-right,
-.detail-right,
-.result-left {
-    flex: 0 0 var(--grid-size);
-    width: var(--grid-size);
-    display: flex;
-    justify-content: center;
-    align-items: flex-start; /* 상단 정렬 */
-}
-
-/* ========================================
-   그리드 시스템 (1, 2단계 공통)
-======================================== */
-.main-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-    width: var(--grid-size);
-    height: var(--grid-size);
-}
-
-.cell {
-    aspect-ratio: 1;
-    border: var(--cell-border) solid var(--color-primary);
-    border-radius: 0px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-    background: var(--color-white);
-}
-
-.cell.center {
+.icon-btn.active {
     background: var(--color-primary);
-    border: none;
-}
-
-.cell textarea {
-    border: none;
-    background: transparent;
-    text-align: center;
-    width: 100%;
-    height: 100%;
-    resize: none;
-    overflow: hidden;
-    font-family: inherit;
-    padding: 0;
-    line-height: 1.4;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    outline: none;
-    font-size: 18px;
-    font-weight: 600;
-}
-
-.cell.center textarea,
-.center-goal-display {
     color: var(--color-white);
-    font-weight: 700;
-    font-size: 22px;
 }
 
 /* ========================================
-   Step 3 - 만다라트 표
+   메인 레이아웃
 ======================================== */
-.mandal-wrapper {
-    width: var(--grid-size);
-    height: var(--grid-size);
+.main-content {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
+    gap: 20px;
+    position: relative;
+    flex: 1;
+    min-height: 0;
 }
 
-.mandal-table {
-    width: 100%;
-    height: 100%;
+/* ========================================
+   81칸 만다라트 그리드
+======================================== */
+.mandal-container {
+    flex: 1;
+    background: var(--color-white);
+    border-radius: var(--border-radius-xl);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mandal-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 4px;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
 }
 
 .mandal-section {
@@ -226,8 +122,38 @@ h1 {
     grid-template-columns: repeat(3, 1fr);
     gap: 2px;
     background: var(--color-primary-lighter);
-    border: var(--cell-border) solid var(--color-primary);
+    border: 2px solid var(--color-primary);
     padding: 2px;
+    border-radius: 0px;
+    position: relative;
+}
+
+.mandal-section:hover .zoom-icon {
+    opacity: 1;
+}
+
+.zoom-icon {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    z-index: 10;
+    color: var(--color-primary);
+    font-size: 14px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.zoom-icon:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
 }
 
 .mandal-cell {
@@ -235,203 +161,215 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    text-align: left;
-    font-size: 10px;
     aspect-ratio: 1;
-    word-break: break-all;
-    overflow: hidden;
     padding: 4px;
-    line-height: 1.2;
-    color: var(--color-text);
     border-radius: inherit;
+}
+
+.mandal-cell textarea {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    resize: none;
+    overflow: hidden;
+    font-family: inherit;
+    padding: 2px;
+    line-height: 1.2;
+    font-size: 11px;
+    color: var(--color-text);
+    outline: none;
+    word-break: break-all;
 }
 
 .mandal-cell.core {
     background: var(--color-primary);
+}
+
+.mandal-cell.core textarea {
     color: var(--color-white);
     font-weight: 700;
+    font-size: 13px;
 }
 
 .mandal-cell.topic {
     background: var(--color-primary-light);
+}
+
+.mandal-cell.topic textarea {
     color: #ff6b9d;
     font-weight: 600;
-}
-
-/* ========================================
-   버튼 시스템
-======================================== */
-.button-group {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    padding-top: 10px;
-}
-
-.btn {
-    padding: 10px 25px;
-    border-radius: var(--border-radius-xl);
-    border: none;
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.2s;
-}
-
-.btn-primary {
-    background: var(--color-primary);
-    color: var(--color-white);
-}
-
-.btn-primary:hover {
-    opacity: 0.9;
-}
-
-.btn-secondary {
-    background: var(--color-white);
-    border: var(--cell-border) solid var(--color-primary);
-    color: var(--color-primary);
-}
-
-.btn-secondary:hover {
-    background: var(--color-primary-light);
-}
-
-.result-right .button-group {
-    gap: 8px;
-    padding-top: 10px;
-}
-
-.result-right .btn {
-    width: 100%;
-    font-size: 13px;
-    padding: 10px 12px;
-    white-space: nowrap;
-}
-
-/* ========================================
-   Step 1 - 가이드 섹션
-======================================== */
-.guide-section {
-    justify-content: space-between; /* 컨텐츠를 위아래로 배치 */
-}
-
-.guide-section > *:last-child {
-    margin-top: auto; /* 버튼을 하단으로 */
-}
-
-.guide-section h3 {
-    color: var(--color-primary);
-    font-size: 1.1em;
-    margin-bottom: 6px;
-}
-
-.guide-section p {
-    color: var(--color-text);
-    font-size: 13px;
-    margin-bottom: 12px;
-    line-height: 1.4;
-}
-
-.example-goals {
-    margin-top: 15px;
-}
-
-.example-goals h4 {
-    color: #888;
-    font-size: 13px;
-    margin-bottom: 8px;
-}
-
-.goal-chips {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
-}
-
-.goal-chip {
-    padding: 6px 10px;
-    background: var(--color-white);
-    border: 1px solid var(--color-primary);
-    border-radius: var(--border-radius-lg);
     font-size: 12px;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-align: center;
-}
-
-.goal-chip:hover {
-    background: var(--color-primary);
-    color: var(--color-white);
 }
 
 /* ========================================
-   Step 2 - 주제 리스트
+   목록 뷰
 ======================================== */
-.detail-left {
-    justify-content: space-between; /* 타이틀/리스트 위, 버튼 아래 */
+.list-view {
+    flex: 1;
+    background: var(--color-white);
+    border-radius: var(--border-radius-xl);
+    padding: 20px;
+    overflow-y: auto;
+    min-height: 0;
 }
 
-.detail-left h2 {
-    color: var(--color-primary);
-    font-size: 1.5em;
+.list-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.list-section {
+    margin-bottom: 30px;
+    border: 2px solid var(--color-primary-light);
+    border-radius: var(--border-radius-lg);
+    padding: 20px;
+    background: #fafafa;
+}
+
+.list-topic {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 15px;
 }
 
-.topic-list {
-    list-style: none;
-    padding: 0;
-    counter-reset: topic-counter;
-    flex: 1;
-    overflow-y: auto;
-}
-
-.topic-item {
-    padding: 0;
-    margin-bottom: 8px;
-    counter-increment: topic-counter;
-    position: relative;
-}
-
-.topic-item::before {
-    content: counter(topic-counter) ". ";
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-weight: 600;
+.list-topic-label {
+    font-weight: 700;
     color: var(--color-primary);
-    pointer-events: none;
-    z-index: 1;
+    font-size: 16px;
+    min-width: 80px;
 }
 
-.topic-input {
-    width: 100%;
-    padding: 12px 12px 12px 36px;
-    border: var(--cell-border) solid var(--color-primary);
+.list-topic input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid var(--color-primary);
     border-radius: var(--border-radius-sm);
     font-size: 16px;
     font-weight: 600;
-    background: var(--color-white);
     outline: none;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-align: center;
 }
 
-.topic-input:focus {
+.list-topic input:focus {
     border-color: #ff6b9d;
     background: var(--color-primary-light);
 }
 
-.topic-item.filled .topic-input {
+.list-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    padding-left: 90px;
+}
+
+.list-detail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.list-detail-number {
+    width: 24px;
+    height: 24px;
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-weight: 600;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.list-detail input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius-sm);
+    font-size: 14px;
+    outline: none;
+}
+
+.list-detail input:focus {
+    border-color: var(--color-primary);
+}
+
+.list-core {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 30px;
+    background: var(--color-primary);
+    border-radius: var(--border-radius-lg);
+}
+
+.list-core-label {
+    color: var(--color-white);
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.list-core input {
+    width: 100%;
+    max-width: 400px;
+    padding: 15px;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
 }
 
 /* ========================================
-   Step 3 - 커스터마이징 패널
+   디자인 패널
 ======================================== */
-.result-right {
-    justify-content: space-between; /* 커스터마이징 요소 위, 버튼 아래 */
+.design-panel {
+    width: 320px;
+    background: var(--color-white);
+    border-radius: var(--border-radius-xl);
+    padding: 20px;
+    display: none; /* 기본 숨김, JS에서 제어 */
+    flex-direction: column;
+}
+
+.panel-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.panel-header h3 {
+    color: var(--color-primary);
+    font-size: 1.5em;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: var(--color-text);
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: none;
+}
+
+.close-btn:hover {
+    color: var(--color-primary);
 }
 
 .theme-presets {
@@ -445,12 +383,10 @@ h1 {
     aspect-ratio: 1;
     border-radius: var(--border-radius-sm);
     cursor: pointer;
-    transition: transform 0.2s;
     border: 2px solid transparent;
 }
 
 .theme-color:hover {
-    transform: scale(1.1);
     border-color: var(--color-primary);
 }
 
@@ -480,23 +416,9 @@ h1 {
 .customize-section input[type="color"] {
     width: 100%;
     height: 35px;
-    border: var(--cell-border) solid var(--color-primary);
+    border: 2px solid var(--color-primary);
     border-radius: var(--border-radius-md);
     cursor: pointer;
-}
-
-.customize-section input[type="color"]::-webkit-color-swatch-wrapper {
-    padding: 3px;
-}
-
-.customize-section input[type="color"]::-webkit-color-swatch {
-    border: none;
-    border-radius: 7px;
-}
-
-.customize-section input[type="color"]::-moz-color-swatch {
-    border: none;
-    border-radius: 7px;
 }
 
 .customize-section input[type="range"] {
@@ -537,141 +459,230 @@ h1 {
     margin-top: 5px;
 }
 
-/* ========================================
-   반응형 (태블릿 이하)
-======================================== */
-@media (max-width: 768px) {
-    :root {
-        --grid-size: min(90vw, 500px);
-        --panel-width: 100%;
-    }
-    
-    .container {
-        padding: 10px;
-    }
-    
-    .step-view.active {
-        flex-direction: column;
-        gap: 20px;
-    }
-    
-    .result-view.active {
-        flex-direction: column;
-    }
-    
-    .guide-section,
-    .detail-left,
-    .result-right {
-        width: 100%;
-        max-width: var(--grid-size);
-        min-height: auto;
-    }
-    
-    .panel-right,
-    .detail-right,
-    .result-left {
-        width: var(--grid-size);
-    }
-    
-    .main-grid,
-    .mandal-wrapper {
-        width: var(--grid-size);
-        height: var(--grid-size);
-    }
-    
-    .goal-chips {
-        grid-template-columns: 1fr;
-    }
-    
-    .theme-presets {
-        grid-template-columns: repeat(5, 1fr);
-    }
+.btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--border-radius-lg);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background: var(--color-white);
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--color-primary-light);
 }
 
 /* ========================================
-   모바일 (480px 이하)
+   확대 모달
 ======================================== */
-@media (max-width: 480px) {
-    :root {
-        --grid-size: min(95vw, 400px);
-        --grid-gap: 6px;
-    }
-    
-    h1 {
-        font-size: 1.2em;
-    }
-    
-    .step {
-        font-size: 11px;
-        padding: 6px 10px;
-    }
-    
-    .cell textarea {
-        font-size: 12px;
-        padding: 4px;
-    }
-    
-    .theme-presets {
-        grid-template-columns: repeat(4, 1fr);
-    }
-}
-/* ========================================
-   Step 0 - 핵심 목표만 입력
-======================================== */
-.goal-only-step.active {
-    display: flex !important;
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
     align-items: center;
     justify-content: center;
-    flex-direction: row;
-}
-
-.goal-input-wrapper {
-    text-align: center;
-    max-width: 500px;
-    width: 100%;
-}
-
-.goal-input-wrapper h2 {
-    color: var(--color-primary);
-    font-size: 1.8em;
-    margin-bottom: 30px;
-    font-weight: 700;
-}
-
-.goal-input-wrapper textarea {
-    width: 100%;
     padding: 20px;
-    font-size: 2em;
-    font-weight: 700;
-    text-align: center;
-    border: 3px solid var(--color-primary);
-    border-radius: var(--border-radius-lg);
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
     background: var(--color-white);
+    border-radius: var(--border-radius-xl);
+    padding: 30px;
+    max-width: 600px;
+    width: 100%;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 {
     color: var(--color-primary);
-    outline: none;
-    resize: none;
-    font-family: inherit;
-    margin-bottom: 30px;
-    min-height: 100px;
+    font-size: 1.5em;
 }
 
-.goal-input-wrapper textarea:focus {
-    border-color: #ff6b9d;
-    box-shadow: 0 0 0 3px rgba(255, 154, 158, 0.2);
+.modal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: var(--color-primary-lighter);
+    border: 3px solid var(--color-primary);
+    padding: 4px;
+    border-radius: var(--border-radius-md);
 }
 
-.goal-input-wrapper .btn {
-    font-size: 1.2em;
-    padding: 15px 40px;
-}
-
-.center-goal-display {
+.modal-cell {
+    background: var(--color-white);
+    aspect-ratio: 1;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.modal-cell textarea {
     width: 100%;
     height: 100%;
-    font-size: 18px;
-    font-weight: 700;
+    border: none;
+    background: transparent;
+    text-align: center;
+    resize: none;
+    overflow: hidden;
+    font-family: inherit;
+    padding: 4px;
+    line-height: 1.3;
+    font-size: 16px;
+    color: var(--color-text);
+    outline: none;
+    font-weight: 500;
+}
+
+.modal-cell.core {
+    background: var(--color-primary);
+}
+
+.modal-cell.core textarea {
     color: var(--color-white);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.modal-cell.topic {
+    background: var(--color-primary-light);
+}
+
+.modal-cell.topic textarea {
+    color: #ff6b9d;
+    font-weight: 600;
+    font-size: 17px;
+}
+
+/* ========================================
+   모바일 반응형
+======================================== */
+@media (max-width: 1024px) {
+    .main-content {
+        flex-direction: column;
+    }
+
+    .design-panel {
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        top: auto;
+        border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+        z-index: 900;
+        padding: 0;
+    }
+
+    .design-panel.active {
+        max-height: 70vh;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .close-btn {
+        display: block;
+    }
+
+    .mandal-container,
+    .list-view {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.4em;
+    }
+
+    .mandal-cell textarea {
+        font-size: 9px;
+    }
+
+    .mandal-cell.core textarea {
+        font-size: 11px;
+    }
+
+    .mandal-cell.topic textarea {
+        font-size: 10px;
+    }
+
+    .theme-presets {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .list-details {
+        grid-template-columns: 1fr;
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    .icon-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .mandal-cell textarea {
+        font-size: 8px;
+    }
+
+    .mandal-cell.core textarea {
+        font-size: 10px;
+    }
+
+    .mandal-cell.topic textarea {
+        font-size: 9px;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+
+    .modal-cell textarea {
+        font-size: 14px;
+    }
+
+    .theme-presets {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }

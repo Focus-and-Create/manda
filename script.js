@@ -1,488 +1,595 @@
+// 데이터 구조: 9x9 = 81칸
 const mandalData = {
-    center: '2026',
-    topics: Array(8).fill(''),
-    details: Array(8).fill(null).map(() => Array(8).fill(''))
+    core: '2026', // 중앙 핵심 목표
+    topics: Array(8).fill(''), // 중앙 8개 주제
+    details: Array(8).fill(null).map(() => Array(8).fill('')) // 각 주제별 8개 세부 계획
 };
 
-let currentTopicIndex = 0;
-let isStep0Complete = true; // 기본값 "2026"이 있으므로 처음부터 활성화
+let currentView = 'grid'; // 'grid' or 'list'
+let designPanelOpen = window.innerWidth > 1024; // 데스크톱은 기본 열림
 
-// Step 0 완료 여부 확인
-function checkStep0Complete() {
-    const mainGoal = document.getElementById('main-goal').value.trim();
-    return mainGoal.length > 0;
-}
-
-// 단계 표시기 클릭 핸들러
-function handleStepClick(stepNumber) {
-    // Step 0 완료되지 않았으면 이동 불가
-    if (!isStep0Complete && stepNumber > 0) {
-        alert('핵심 목표를 먼저 입력해주세요!');
-        return;
-    }
-    
-    // 각 단계로 이동
-    switch(stepNumber) {
-        case 0:
-            goToStep0();
-            break;
-        case 1:
-            goToStep1();
-            break;
-        case 2:
-            goToStep2();
-            break;
-        case 3:
-            goToStep3();
-            break;
-    }
-}
-
-// 단계 표시기 활성화 상태 업데이트
-function updateStepIndicators() {
-    const indicators = document.querySelectorAll('.step-indicator .step');
-    indicators.forEach((indicator, index) => {
-        if (isStep0Complete || index === 0) {
-            indicator.classList.add('clickable');
-            indicator.style.cursor = 'pointer';
-            indicator.style.opacity = '1';
-        } else {
-            indicator.classList.remove('clickable');
-            indicator.style.cursor = 'not-allowed';
-            indicator.style.opacity = '0.5';
-        }
-    });
-}
-
-
-function showStep(step) {
-    document.querySelectorAll('.step-view').forEach(v => v.classList.remove('active'));
-    document.querySelectorAll('.step').forEach(v => v.classList.remove('active'));
-    document.getElementById(`step${step}`).classList.add('active');
-    document.getElementById(`step${step}-indicator`).classList.add('active');
-}
-
-function goToStep0() { 
-    showStep(0); 
-}
-
-function goToStep1() { 
-    // step0에서 입력한 핵심 목표를 mandalData에 저장
-    const mainGoal = document.getElementById('main-goal').value.trim() || '2026';
-    mandalData.center = mainGoal;
-    
-    // Step 0 완료 플래그 설정
-    isStep0Complete = true;
-    updateStepIndicators();
-    
-    // step1의 중앙 디스플레이 업데이트
-    document.getElementById('center-goal-display').textContent = mainGoal;
-    showStep(1); 
-}
-
-function goToStep2() {
-    showStep(2);
-    renderTopicButtons();
-    selectTopic(0);
-}
-
-function goToStep3() {
-    showStep(3);
-    renderFinalMandal();
-    applyCurrentColors();
-}
-
-// 현재 선택된 색상들을 다시 적용
-function applyCurrentColors() {
-    const coreText = document.getElementById('color-core-text')?.value;
-    const topicText = document.getElementById('color-topic-text')?.value;
-    const detailText = document.getElementById('color-detail-text')?.value;
-    const core = document.getElementById('color-core')?.value;
-    const topic = document.getElementById('color-topic')?.value;
-    const border = document.getElementById('color-border')?.value;
-    const divider = document.getElementById('color-divider')?.value;
-    const detail = document.getElementById('color-detail')?.value;
-    const radius = document.getElementById('border-radius')?.value;
-    const gap = document.getElementById('cell-gap')?.value;
-    
-    if (coreText) {
-        document.querySelectorAll('.mandal-cell.core').forEach(cell => {
-            cell.style.color = coreText;
-        });
-    }
-    
-    if (topicText) {
-        document.querySelectorAll('.mandal-cell.topic').forEach(cell => {
-            cell.style.color = topicText;
-        });
-    }
-    
-    if (detailText) {
-        document.querySelectorAll('.mandal-cell:not(.core):not(.topic)').forEach(cell => {
-            cell.style.color = detailText;
-        });
-    }
-    
-    if (core) {
-        document.querySelectorAll('.mandal-cell.core').forEach(cell => {
-            cell.style.backgroundColor = core;
-        });
-    }
-    
-    if (topic) {
-        document.querySelectorAll('.mandal-cell.topic').forEach(cell => {
-            cell.style.backgroundColor = topic;
-        });
-    }
-    
-    if (border) {
-        document.querySelectorAll('.mandal-section').forEach(section => {
-            section.style.borderColor = border;
-        });
-    }
-    
-    if (divider) {
-        document.querySelectorAll('.mandal-section').forEach(section => {
-            section.style.background = divider;
-        });
-    }
-    
-    if (detail) {
-        document.querySelectorAll('.mandal-cell:not(.core):not(.topic)').forEach(cell => {
-            cell.style.backgroundColor = detail;
-        });
-    }
-    
-    if (radius) {
-        document.querySelectorAll('.mandal-section').forEach(section => {
-            section.style.borderRadius = radius + 'px';
-        });
-    }
-    
-    if (gap) {
-        document.getElementById('final-mandal').style.gap = gap + 'px';
-    }
-}
-
-/* STEP 1 - 주제 입력 */
-document.querySelectorAll('#step1 textarea').forEach(input => {
-    input.addEventListener('input', e => {
-        const idx = e.target.dataset.index;
-        mandalData.topics[idx] = e.target.value;
-    });
-});
-
-/* STEP 2 */
-function renderTopicButtons() {
-    const list = document.getElementById('topic-list');
-    list.innerHTML = '';
-    mandalData.topics.forEach((t, i) => {
-        if (!t) return;
-        const btn = document.createElement('div');
-        btn.className = 'topic-item';
-        btn.textContent = t;
-        btn.onclick = () => selectTopic(i);
-        list.appendChild(btn);
-    });
-}
-
-function selectTopic(i) {
-    currentTopicIndex = i;
-    document.getElementById('current-topic-title').textContent = mandalData.topics[i];
-    document.querySelector('[data-detail="center"]').value = mandalData.topics[i];
-
-    document.querySelectorAll('[data-detail]').forEach(input => {
-        if (input.dataset.detail !== 'center') {
-            input.value = mandalData.details[i][input.dataset.detail] || '';
-        }
-    });
-}
-
-document.querySelectorAll('#detail-grid textarea').forEach(input => {
-    input.addEventListener('input', e => {
-        if (e.target.dataset.detail !== 'center') {
-            mandalData.details[currentTopicIndex][e.target.dataset.detail] = e.target.value;
-        }
-    });
-});
-
-/* STEP 3 */
-function renderFinalMandal() {
-    const container = document.getElementById('final-mandal');
-    container.innerHTML = '';
-    const map = [0,1,2,3,-1,4,5,6,7];
-
-    for (let s = 0; s < 9; s++) {
-        const section = document.createElement('div');
-        section.className = 'mandal-section';
-        const topicIndex = map[s];
-        const centerSection = s === 4;
-
-        for (let c = 0; c < 9; c++) {
-            const cell = document.createElement('div');
-            cell.className = 'mandal-cell';
-            const centerCell = c === 4;
-
-            if (centerSection && centerCell) {
-                cell.textContent = mandalData.center;
-                cell.classList.add('core');
-            } else if (centerSection) {
-                cell.textContent = mandalData.topics[map[c]] || '';
-                cell.classList.add('topic');
-            } else if (centerCell) {
-                cell.textContent = mandalData.topics[topicIndex] || '';
-                cell.classList.add('topic');
-            } else {
-                cell.textContent = mandalData.details[topicIndex]?.[map[c]] || '';
-            }
-
-            section.appendChild(cell);
-        }
-        container.appendChild(section);
-    }
-}
-
-/* 이미지 다운로드 */
-function downloadImage() {
-    const mandalTable = document.getElementById('final-mandal');
-    
-    // html2canvas 라이브러리 동적 로드
-    if (!window.html2canvas) {
-        const script = document.createElement('script');
-        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
-        script.onload = () => {
-            captureAndDownload(mandalTable);
-        };
-        document.head.appendChild(script);
-    } else {
-        captureAndDownload(mandalTable);
-    }
-}
-
-function captureAndDownload(element) {
-    html2canvas(element, {
-        scale: 2,
-        backgroundColor: '#ffffff',
-        logging: false
-    }).then(canvas => {
-        const link = document.createElement('a');
-        const fileName = `만다라트_${mandalData.center || '플래너'}_${new Date().toISOString().slice(0,10)}.png`;
-        link.download = fileName;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-    }).catch(err => {
-        alert('이미지 생성 중 오류가 발생했습니다.');
-        console.error(err);
-    });
-}
-
-/* 동적 폰트 크기 조절 */
-function adjustInputFont(input) {
-    const length = input.value.length;
-    if (length > 20) input.style.fontSize = '10px';
-    else if (length > 15) input.style.fontSize = '11px';
-    else if (length > 10) input.style.fontSize = '12px';
-    else input.style.fontSize = '14px';
-}
-
-// 1번 input들
-document.querySelectorAll('#step1 textarea').forEach(input => {
-    input.addEventListener('input', function() {
-        adjustInputFont(this);
-    });
-});
-
-// 2번 input들은 렌더링 시 적용
-const originalSelectTopic = selectTopic;
-selectTopic = function(i) {
-    originalSelectTopic(i);
-    document.querySelectorAll('#detail-grid textarea').forEach(input => {
-        input.addEventListener('input', function() {
-            adjustInputFont(this);
-        });
-        adjustInputFont(input);
-    });
-};
-
-/* 최종본 동적 폰트 크기 */
-const originalRenderFinalMandal = renderFinalMandal;
-renderFinalMandal = function() {
-    originalRenderFinalMandal();
-    adjustFinalMandalFonts();
-};
-
-function adjustFinalMandalFonts() {
-    document.querySelectorAll('.mandal-cell').forEach(cell => {
-        const text = cell.textContent;
-        const length = text.length;
-        
-        if (cell.classList.contains('core')) {
-            if (length > 20) cell.style.fontSize = '8px';
-            else if (length > 15) cell.style.fontSize = '9px';
-            else if (length > 10) cell.style.fontSize = '10px';
-            else cell.style.fontSize = '11px';
-        } else if (cell.classList.contains('topic')) {
-            if (length > 20) cell.style.fontSize = '7px';
-            else if (length > 15) cell.style.fontSize = '8px';
-            else if (length > 10) cell.style.fontSize = '9px';
-            else cell.style.fontSize = '10px';
-        } else {
-            if (length > 30) cell.style.fontSize = '6px';
-            else if (length > 20) cell.style.fontSize = '7px';
-            else if (length > 15) cell.style.fontSize = '8px';
-            else cell.style.fontSize = '10px';
-        }
-    });
-}
-
-/* textarea 세로 중앙 정렬 */
-function centerTextarea(textarea) {
-    const cell = textarea.parentElement;
-    const cellHeight = cell.offsetHeight;
-    const textHeight = textarea.scrollHeight;
-    const paddingTop = Math.max(0, (cellHeight - textHeight) / 2);
-    textarea.style.paddingTop = paddingTop + 'px';
-}
-
-document.querySelectorAll('.cell textarea').forEach(textarea => {
-    textarea.addEventListener('input', function() {
-        centerTextarea(this);
-        adjustInputFont(this);
-    });
-    centerTextarea(textarea);
-});
-
-// 윈도우 리사이즈시에도 재조정
-window.addEventListener('resize', () => {
-    document.querySelectorAll('.cell textarea').forEach(centerTextarea);
-});
-
-/* 추천 주제 클릭시 빈 칸에 하나씩 추가 */
-function addTopic(topic) {
-    // 빈 칸 찾기
-    for (let i = 0; i < 8; i++) {
-        if (!mandalData.topics[i]) {
-            const textarea = document.querySelector(`[data-index="${i}"]`);
-            if (textarea) {
-                textarea.value = topic;
-                mandalData.topics[i] = topic;
-            }
-            break;
-        }
-    }
-}
-
-/* 스타일 커스터마이징 */
+// ========================================
+// 초기화
+// ========================================
 document.addEventListener('DOMContentLoaded', () => {
-    // 글씨 색상 변경
+    renderMandalGrid();
+    renderListView();
+    setupEventListeners();
+    
+    // 데스크톱에서는 디자인 패널 기본 표시
+    if (window.innerWidth > 1024) {
+        designPanelOpen = true;
+        const panel = document.getElementById('design-panel');
+        if (panel) {
+            panel.style.display = 'flex';
+        }
+        document.getElementById('toggle-design').classList.add('active');
+    } else {
+        designPanelOpen = false;
+        const panel = document.getElementById('design-panel');
+        if (panel) {
+            panel.style.display = 'none';
+        }
+    }
+});
+
+// ========================================
+// 이벤트 리스너 설정
+// ========================================
+function setupEventListeners() {
+    // 뷰 전환 버튼
+    document.getElementById('toggle-view').addEventListener('click', () => {
+        currentView = currentView === 'grid' ? 'list' : 'grid';
+        toggleView();
+    });
+
+    // 디자인 패널 토글
+    document.getElementById('toggle-design').addEventListener('click', () => {
+        designPanelOpen = !designPanelOpen;
+        const panel = document.getElementById('design-panel');
+        const btn = document.getElementById('toggle-design');
+        
+        if (window.innerWidth > 1024) {
+            // 데스크톱: display로 토글
+            if (designPanelOpen) {
+                panel.style.display = 'flex';
+                btn.classList.add('active');
+            } else {
+                panel.style.display = 'none';
+                btn.classList.remove('active');
+            }
+        } else {
+            // 모바일: active 클래스로 토글
+            panel.classList.toggle('active');
+            btn.classList.toggle('active');
+        }
+    });
+
+    document.getElementById('close-design').addEventListener('click', () => {
+        designPanelOpen = false;
+        const panel = document.getElementById('design-panel');
+        const btn = document.getElementById('toggle-design');
+        
+        if (window.innerWidth > 1024) {
+            panel.style.display = 'none';
+        } else {
+            panel.classList.remove('active');
+        }
+        btn.classList.remove('active');
+    });
+
+    // 모달 외부 클릭 시 닫기
+    document.getElementById('zoom-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'zoom-modal') {
+            closeModal();
+        }
+    });
+
+    // 색상 변경 리스너
+    setupColorListeners();
+}
+
+// ========================================
+// 81칸 만다라트 그리드 렌더링
+// ========================================
+function renderMandalGrid() {
+    const grid = document.getElementById('mandal-grid');
+    grid.innerHTML = '';
+
+    // 섹션 위치 맵 (0-8)
+    const sectionMap = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8]
+    ];
+
+    sectionMap.forEach((row, rowIdx) => {
+        row.forEach((sectionIdx, colIdx) => {
+            const section = createSection(sectionIdx, rowIdx, colIdx);
+            grid.appendChild(section);
+        });
+    });
+}
+
+function createSection(sectionIdx, rowIdx, colIdx) {
+    const section = document.createElement('div');
+    section.className = 'mandal-section';
+    section.dataset.section = sectionIdx;
+
+    // 돋보기 아이콘 추가
+    const zoomIcon = document.createElement('div');
+    zoomIcon.className = 'zoom-icon';
+    zoomIcon.innerHTML = '🔍';
+    zoomIcon.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModal(sectionIdx);
+    });
+    section.appendChild(zoomIcon);
+
+    // 중앙 섹션 (4)
+    if (sectionIdx === 4) {
+        createCenterSection(section);
+    } else {
+        createTopicSection(section, sectionIdx);
+    }
+
+    return section;
+}
+
+// 중앙 섹션 (핵심 목표 + 8개 주제)
+function createCenterSection(section) {
+    const positions = [
+        [0, 0], [0, 1], [0, 2],
+        [1, 0], [1, 1], [1, 2],
+        [2, 0], [2, 1], [2, 2]
+    ];
+
+    positions.forEach(([row, col], idx) => {
+        const cell = document.createElement('div');
+        const isCenter = row === 1 && col === 1;
+
+        if (isCenter) {
+            // 핵심 목표 (중앙)
+            cell.className = 'mandal-cell core';
+            const textarea = document.createElement('textarea');
+            textarea.value = mandalData.core;
+            textarea.setAttribute('maxlength', '35');
+            textarea.addEventListener('input', (e) => {
+                mandalData.core = e.target.value;
+                syncListView();
+            });
+            cell.appendChild(textarea);
+        } else {
+            // 8개 주제
+            const topicIdx = getTopicIndexFromCenter(row, col);
+            cell.className = 'mandal-cell topic';
+            const textarea = document.createElement('textarea');
+            textarea.value = mandalData.topics[topicIdx] || '';
+            textarea.setAttribute('maxlength', '35');
+            textarea.dataset.topic = topicIdx;
+            textarea.addEventListener('input', (e) => {
+                mandalData.topics[topicIdx] = e.target.value;
+                syncTopicCells(topicIdx, e.target.value);
+                syncListView();
+            });
+            cell.appendChild(textarea);
+        }
+
+        section.appendChild(cell);
+    });
+}
+
+// 주제 섹션 (주제 중앙 + 8개 세부)
+function createTopicSection(section, sectionIdx) {
+    const topicIdx = getSectionToTopicMap(sectionIdx);
+    
+    const positions = [
+        [0, 0], [0, 1], [0, 2],
+        [1, 0], [1, 1], [1, 2],
+        [2, 0], [2, 1], [2, 2]
+    ];
+
+    positions.forEach(([row, col], idx) => {
+        const cell = document.createElement('div');
+        const isCenter = row === 1 && col === 1;
+
+        if (isCenter) {
+            // 주제 (읽기 전용, 중앙에서 동기화)
+            cell.className = 'mandal-cell topic';
+            const textarea = document.createElement('textarea');
+            textarea.value = mandalData.topics[topicIdx] || '';
+            textarea.setAttribute('maxlength', '35');
+            textarea.setAttribute('readonly', 'true');
+            textarea.dataset.topicCell = topicIdx;
+            cell.appendChild(textarea);
+        } else {
+            // 세부 계획
+            const detailIdx = getDetailIndexFromPosition(row, col);
+            cell.className = 'mandal-cell';
+            const textarea = document.createElement('textarea');
+            textarea.value = mandalData.details[topicIdx][detailIdx] || '';
+            textarea.setAttribute('maxlength', '35');
+            textarea.addEventListener('input', (e) => {
+                mandalData.details[topicIdx][detailIdx] = e.target.value;
+                syncListView();
+            });
+            cell.appendChild(textarea);
+        }
+
+        section.appendChild(cell);
+    });
+}
+
+// ========================================
+// 위치 매핑 함수
+// ========================================
+function getTopicIndexFromCenter(row, col) {
+    // 중앙 3x3에서 8방향 인덱스 (중앙 제외)
+    const map = [
+        [0, 1, 2],
+        [3, -1, 4],
+        [5, 6, 7]
+    ];
+    return map[row][col];
+}
+
+function getSectionToTopicMap(sectionIdx) {
+    // 섹션 인덱스 → 주제 인덱스
+    const map = [0, 1, 2, 3, -1, 4, 5, 6, 7];
+    return map[sectionIdx];
+}
+
+function getDetailIndexFromPosition(row, col) {
+    // 3x3 위치 → 세부 인덱스 (중앙 제외)
+    const map = [
+        [0, 1, 2],
+        [3, -1, 4],
+        [5, 6, 7]
+    ];
+    return map[row][col];
+}
+
+// ========================================
+// 동기화 함수
+// ========================================
+function syncTopicCells(topicIdx, value) {
+    // 중앙에서 주제 변경 시 → 해당 섹션의 중앙 칸 업데이트
+    const topicCells = document.querySelectorAll(`[data-topic-cell="${topicIdx}"]`);
+    topicCells.forEach(cell => {
+        cell.value = value;
+    });
+}
+
+function syncListView() {
+    // 목록 뷰가 현재 표시 중이면 재렌더링
+    if (currentView === 'list') {
+        renderListView();
+    } else {
+        // 목록 뷰가 숨겨져 있어도 데이터는 업데이트 (나중에 전환 시를 위해)
+        updateListViewData();
+    }
+}
+
+// 목록 뷰의 input 값들만 업데이트 (재렌더링 없이)
+function updateListViewData() {
+    // 핵심 목표
+    const coreInput = document.getElementById('list-core-input');
+    if (coreInput) {
+        coreInput.value = mandalData.core;
+    }
+    
+    // 주제들
+    document.querySelectorAll('.list-topic-input').forEach(input => {
+        const idx = parseInt(input.dataset.topicIdx);
+        if (idx >= 0 && idx < 8) {
+            input.value = mandalData.topics[idx];
+        }
+    });
+    
+    // 세부 계획들
+    document.querySelectorAll('.list-detail input').forEach(input => {
+        const topicIdx = parseInt(input.dataset.topicIdx);
+        const detailIdx = parseInt(input.dataset.detailIdx);
+        if (topicIdx >= 0 && topicIdx < 8 && detailIdx >= 0 && detailIdx < 8) {
+            input.value = mandalData.details[topicIdx][detailIdx];
+        }
+    });
+}
+
+// ========================================
+// 목록 뷰 렌더링
+// ========================================
+function renderListView() {
+    const listContent = document.getElementById('list-content');
+    listContent.innerHTML = '';
+
+    // 핵심 목표
+    const coreDiv = document.createElement('div');
+    coreDiv.className = 'list-core';
+    coreDiv.innerHTML = `
+        <div class="list-core-label">핵심 목표</div>
+        <input type="text" value="${mandalData.core}" maxlength="35" id="list-core-input">
+    `;
+    listContent.appendChild(coreDiv);
+
+    document.getElementById('list-core-input').addEventListener('input', (e) => {
+        mandalData.core = e.target.value;
+        syncGridView();
+    });
+
+    // 8개 주제 섹션
+    mandalData.topics.forEach((topic, topicIdx) => {
+        const sectionDiv = document.createElement('div');
+        sectionDiv.className = 'list-section';
+
+        const topicDiv = document.createElement('div');
+        topicDiv.className = 'list-topic';
+        topicDiv.innerHTML = `
+            <div class="list-topic-label">주제 ${topicIdx + 1}</div>
+            <input type="text" value="${topic}" maxlength="35" class="list-topic-input" data-topic-idx="${topicIdx}">
+        `;
+        sectionDiv.appendChild(topicDiv);
+
+        const detailsDiv = document.createElement('div');
+        detailsDiv.className = 'list-details';
+        
+        mandalData.details[topicIdx].forEach((detail, detailIdx) => {
+            const detailDiv = document.createElement('div');
+            detailDiv.className = 'list-detail';
+            detailDiv.innerHTML = `
+                <div class="list-detail-number">${detailIdx + 1}</div>
+                <input type="text" value="${detail}" maxlength="35" data-topic-idx="${topicIdx}" data-detail-idx="${detailIdx}">
+            `;
+            detailsDiv.appendChild(detailDiv);
+        });
+
+        sectionDiv.appendChild(detailsDiv);
+        listContent.appendChild(sectionDiv);
+    });
+
+    // 이벤트 리스너
+    document.querySelectorAll('.list-topic-input').forEach(input => {
+        input.addEventListener('input', (e) => {
+            const idx = parseInt(e.target.dataset.topicIdx);
+            mandalData.topics[idx] = e.target.value;
+            syncGridView();
+        });
+    });
+
+    document.querySelectorAll('.list-detail input').forEach(input => {
+        input.addEventListener('input', (e) => {
+            const topicIdx = parseInt(e.target.dataset.topicIdx);
+            const detailIdx = parseInt(e.target.dataset.detailIdx);
+            mandalData.details[topicIdx][detailIdx] = e.target.value;
+            syncGridView();
+        });
+    });
+}
+
+function syncGridView() {
+    // 목록에서 변경 시 → 그리드 업데이트
+    
+    // 핵심 목표 동기화
+    const coreTextareas = document.querySelectorAll('.mandal-cell.core textarea');
+    coreTextareas.forEach(t => t.value = mandalData.core);
+    
+    // 주제 동기화 (중앙 8개)
+    document.querySelectorAll('[data-topic]').forEach(textarea => {
+        const topicIdx = parseInt(textarea.dataset.topic);
+        textarea.value = mandalData.topics[topicIdx];
+    });
+    
+    // 주제 셀 동기화 (각 섹션 중앙)
+    document.querySelectorAll('[data-topic-cell]').forEach(textarea => {
+        const topicIdx = parseInt(textarea.dataset.topicCell);
+        textarea.value = mandalData.topics[topicIdx];
+    });
+    
+    // 세부 계획 동기화 - 그리드 재렌더링
+    renderMandalGrid();
+}
+
+// ========================================
+// 뷰 전환
+// ========================================
+function toggleView() {
+    const mandalContainer = document.getElementById('mandal-container');
+    const listView = document.getElementById('list-view');
+    const toggleBtn = document.getElementById('toggle-view');
+
+    if (currentView === 'list') {
+        mandalContainer.style.display = 'none';
+        listView.style.display = 'block';
+        toggleBtn.classList.add('active');
+    } else {
+        mandalContainer.style.display = 'block';
+        listView.style.display = 'none';
+        toggleBtn.classList.remove('active');
+    }
+}
+
+// ========================================
+// 확대 모달
+// ========================================
+function openModal(sectionIdx) {
+    const modal = document.getElementById('zoom-modal');
+    const modalGrid = document.getElementById('modal-grid');
+    const modalTitle = document.getElementById('modal-title');
+    
+    modalGrid.innerHTML = '';
+
+    if (sectionIdx === 4) {
+        // 중앙 섹션
+        modalTitle.textContent = '핵심 목표 & 주제';
+        renderModalCenter(modalGrid);
+    } else {
+        // 주제 섹션
+        const topicIdx = getSectionToTopicMap(sectionIdx);
+        modalTitle.textContent = mandalData.topics[topicIdx] || `주제 ${topicIdx + 1}`;
+        renderModalTopic(modalGrid, topicIdx);
+    }
+
+    modal.classList.add('active');
+}
+
+function closeModal() {
+    document.getElementById('zoom-modal').classList.remove('active');
+}
+
+function renderModalCenter(grid) {
+    const positions = [
+        [0, 0], [0, 1], [0, 2],
+        [1, 0], [1, 1], [1, 2],
+        [2, 0], [2, 1], [2, 2]
+    ];
+
+    positions.forEach(([row, col]) => {
+        const cell = document.createElement('div');
+        const isCenter = row === 1 && col === 1;
+
+        if (isCenter) {
+            cell.className = 'modal-cell core';
+            const textarea = document.createElement('textarea');
+            textarea.value = mandalData.core;
+            textarea.setAttribute('maxlength', '35');
+            textarea.addEventListener('input', (e) => {
+                mandalData.core = e.target.value;
+                // 그리드의 핵심 목표 칸 업데이트
+                const coreTextareas = document.querySelectorAll('.mandal-cell.core textarea');
+                coreTextareas.forEach(t => t.value = e.target.value);
+                syncListView();
+            });
+            cell.appendChild(textarea);
+        } else {
+            const topicIdx = getTopicIndexFromCenter(row, col);
+            cell.className = 'modal-cell topic';
+            const textarea = document.createElement('textarea');
+            textarea.value = mandalData.topics[topicIdx] || '';
+            textarea.setAttribute('maxlength', '35');
+            textarea.addEventListener('input', (e) => {
+                mandalData.topics[topicIdx] = e.target.value;
+                syncTopicCells(topicIdx, e.target.value);
+                // 그리드의 주제 칸도 업데이트
+                const topicTextareas = document.querySelectorAll(`[data-topic="${topicIdx}"]`);
+                topicTextareas.forEach(t => t.value = e.target.value);
+                syncListView();
+            });
+            cell.appendChild(textarea);
+        }
+
+        grid.appendChild(cell);
+    });
+}
+
+function renderModalTopic(grid, topicIdx) {
+    const positions = [
+        [0, 0], [0, 1], [0, 2],
+        [1, 0], [1, 1], [1, 2],
+        [2, 0], [2, 1], [2, 2]
+    ];
+
+    positions.forEach(([row, col]) => {
+        const cell = document.createElement('div');
+        const isCenter = row === 1 && col === 1;
+
+        if (isCenter) {
+            cell.className = 'modal-cell topic';
+            const textarea = document.createElement('textarea');
+            textarea.value = mandalData.topics[topicIdx] || '';
+            textarea.setAttribute('readonly', 'true');
+            cell.appendChild(textarea);
+        } else {
+            const detailIdx = getDetailIndexFromPosition(row, col);
+            cell.className = 'modal-cell';
+            const textarea = document.createElement('textarea');
+            textarea.value = mandalData.details[topicIdx][detailIdx] || '';
+            textarea.setAttribute('maxlength', '35');
+            textarea.addEventListener('input', (e) => {
+                mandalData.details[topicIdx][detailIdx] = e.target.value;
+                // 그리드 재렌더링
+                renderMandalGrid();
+                syncListView();
+            });
+            cell.appendChild(textarea);
+        }
+
+        grid.appendChild(cell);
+    });
+}
+
+// ========================================
+// 색상 커스터마이징
+// ========================================
+function setupColorListeners() {
     document.getElementById('color-core-text')?.addEventListener('input', (e) => {
-        document.querySelectorAll('.mandal-cell.core').forEach(cell => {
+        document.querySelectorAll('.mandal-cell.core textarea, .modal-cell.core textarea').forEach(cell => {
             cell.style.color = e.target.value;
         });
     });
 
     document.getElementById('color-topic-text')?.addEventListener('input', (e) => {
-        document.querySelectorAll('.mandal-cell.topic').forEach(cell => {
+        document.querySelectorAll('.mandal-cell.topic textarea, .modal-cell.topic textarea').forEach(cell => {
             cell.style.color = e.target.value;
         });
     });
 
     document.getElementById('color-detail-text')?.addEventListener('input', (e) => {
-        document.querySelectorAll('.mandal-cell:not(.core):not(.topic)').forEach(cell => {
+        document.querySelectorAll('.mandal-cell:not(.core):not(.topic) textarea, .modal-cell:not(.core):not(.topic) textarea').forEach(cell => {
             cell.style.color = e.target.value;
         });
     });
 
-    // 배경 색상 변경
     document.getElementById('color-core')?.addEventListener('input', (e) => {
-        document.querySelectorAll('.mandal-cell.core').forEach(cell => {
+        document.querySelectorAll('.mandal-cell.core, .modal-cell.core').forEach(cell => {
             cell.style.backgroundColor = e.target.value;
         });
     });
 
     document.getElementById('color-topic')?.addEventListener('input', (e) => {
-        document.querySelectorAll('.mandal-cell.topic').forEach(cell => {
+        document.querySelectorAll('.mandal-cell.topic, .modal-cell.topic').forEach(cell => {
             cell.style.backgroundColor = e.target.value;
         });
     });
 
     document.getElementById('color-border')?.addEventListener('input', (e) => {
-        document.querySelectorAll('.mandal-section').forEach(section => {
+        document.querySelectorAll('.mandal-section, .modal-grid').forEach(section => {
             section.style.borderColor = e.target.value;
         });
     });
 
-    // 모서리 둥글기
+    document.getElementById('color-divider')?.addEventListener('input', (e) => {
+        document.querySelectorAll('.mandal-section, .modal-grid').forEach(section => {
+            section.style.background = e.target.value;
+        });
+    });
+
+    document.getElementById('color-detail')?.addEventListener('input', (e) => {
+        document.querySelectorAll('.mandal-cell:not(.core):not(.topic), .modal-cell:not(.core):not(.topic)').forEach(cell => {
+            cell.style.backgroundColor = e.target.value;
+        });
+    });
+
     document.getElementById('border-radius')?.addEventListener('input', (e) => {
         const value = e.target.value + 'px';
         document.getElementById('radius-value').textContent = value;
         document.querySelectorAll('.mandal-section').forEach(section => {
             section.style.borderRadius = value;
         });
+        document.querySelectorAll('.mandal-cell').forEach(cell => {
+            cell.style.borderRadius = Math.max(0, e.target.value - 2) + 'px';
+        });
     });
 
-    // 셀 간격
     document.getElementById('cell-gap')?.addEventListener('input', (e) => {
         const value = e.target.value + 'px';
         document.getElementById('gap-value').textContent = value;
-        document.getElementById('final-mandal').style.gap = value;
+        document.getElementById('mandal-grid').style.gap = value;
     });
-});
-
-// 스타일 초기화
-function resetStyle() {
-    document.getElementById("color-core-text").value = "#ffffff";
-    document.getElementById("color-topic-text").value = "#ff6b9d";
-    document.getElementById("color-detail-text").value = "#666666";
-    document.getElementById("color-core").value = "#ff9a9e";
-    document.getElementById("color-topic").value = "#fff0f5";
-    document.getElementById("color-border").value = "#ff9a9e";
-    document.getElementById("color-divider").value = "#ffd1dc";
-    document.getElementById("color-detail").value = "#ffffff";
-    document.getElementById("border-radius").value = "0";
-    document.getElementById("cell-gap").value = "4";
-    
-    document.querySelectorAll(".mandal-cell.core").forEach(cell => {
-        cell.style.backgroundColor = "#ff9a9e";
-        cell.style.color = "#ffffff";
-    });
-    document.querySelectorAll(".mandal-cell.topic").forEach(cell => {
-        cell.style.backgroundColor = "#fff0f5";
-        cell.style.color = "#ff6b9d";
-    });
-    document.querySelectorAll(".mandal-cell:not(.core):not(.topic)").forEach(cell => {
-        cell.style.backgroundColor = "#ffffff";
-        cell.style.color = "#666666";
-    });
-    document.querySelectorAll(".mandal-section").forEach(section => {
-        section.style.borderColor = "#ff9a9e";
-        section.style.background = "#ffd1dc";
-        section.style.borderRadius = "0px";
-    });
-    document.getElementById("final-mandal").style.gap = "4px";
-    document.getElementById("radius-value").textContent = "0px";
-    document.getElementById("gap-value").textContent = "4px";
 }
 
-/* 세부계획 색상 변경 */
-document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('color-detail')?.addEventListener('input', (e) => {
-        document.querySelectorAll('.mandal-cell:not(.core):not(.topic)').forEach(cell => {
-            cell.style.backgroundColor = e.target.value;
-        });
-    });
-});
-
-
-/* 구분선 색상 변경 */
-document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('color-divider')?.addEventListener('input', (e) => {
-        document.querySelectorAll('.mandal-section').forEach(section => {
-            section.style.background = e.target.value;
-        });
-    });
-});
-/* 테마 프리셋 - 10개 테마 */
+// ========================================
+// 테마 프리셋
+// ========================================
 function applyTheme(theme) {
     const themes = {
         "pink": { core: "#ff9a9e", topic: "#fff0f5", border: "#ff9a9e", detail: "#ffffff", divider: "#ffd1dc", coreText: "#ffffff", topicText: "#ff6b9d", detailText: "#666666" },
@@ -496,7 +603,7 @@ function applyTheme(theme) {
         "mono": { core: "#2d3436", topic: "#dfe6e9", border: "#636e72", detail: "#f5f6fa", divider: "#b2bec3", coreText: "#ffffff", topicText: "#2d3436", detailText: "#2d3436" },
         "honey": { core: "#fdcb6e", topic: "#ffeaa7", border: "#fdcb6e", detail: "#fff9e6", divider: "#ffe0a3", coreText: "#8b6914", topicText: "#b89730", detailText: "#666666" }
     };
-    
+
     const t = themes[theme];
     if (t) {
         document.getElementById("color-core-text").value = t.coreText;
@@ -507,80 +614,90 @@ function applyTheme(theme) {
         document.getElementById("color-border").value = t.border;
         document.getElementById("color-divider").value = t.divider;
         document.getElementById("color-detail").value = t.detail;
-        
-        document.querySelectorAll(".mandal-cell.core").forEach(cell => {
+
+        document.querySelectorAll(".mandal-cell.core, .modal-cell.core").forEach(cell => {
             cell.style.backgroundColor = t.core;
+        });
+        document.querySelectorAll(".mandal-cell.core textarea, .modal-cell.core textarea").forEach(cell => {
             cell.style.color = t.coreText;
         });
-        document.querySelectorAll(".mandal-cell.topic").forEach(cell => {
+        document.querySelectorAll(".mandal-cell.topic, .modal-cell.topic").forEach(cell => {
             cell.style.backgroundColor = t.topic;
+        });
+        document.querySelectorAll(".mandal-cell.topic textarea, .modal-cell.topic textarea").forEach(cell => {
             cell.style.color = t.topicText;
         });
-        document.querySelectorAll(".mandal-section").forEach(section => {
+        document.querySelectorAll(".mandal-section, .modal-grid").forEach(section => {
             section.style.borderColor = t.border;
             section.style.background = t.divider;
         });
-        document.querySelectorAll(".mandal-cell:not(.core):not(.topic)").forEach(cell => {
+        document.querySelectorAll(".mandal-cell:not(.core):not(.topic), .modal-cell:not(.core):not(.topic)").forEach(cell => {
             cell.style.backgroundColor = t.detail;
+        });
+        document.querySelectorAll(".mandal-cell:not(.core):not(.topic) textarea, .modal-cell:not(.core):not(.topic) textarea").forEach(cell => {
             cell.style.color = t.detailText;
         });
     }
 }
 
-/* 모서리 둥글기 적용시 셀도 둥글게 */
-document.getElementById('border-radius')?.addEventListener('input', (e) => {
-    const value = e.target.value + 'px';
-    document.getElementById('radius-value').textContent = value;
-    document.querySelectorAll('.mandal-section').forEach(section => {
-        section.style.borderRadius = value;
+// ========================================
+// 스타일 초기화
+// ========================================
+function resetStyle() {
+    document.getElementById("color-core-text").value = "#ffffff";
+    document.getElementById("color-topic-text").value = "#ff6b9d";
+    document.getElementById("color-detail-text").value = "#666666";
+    document.getElementById("color-core").value = "#ff9a9e";
+    document.getElementById("color-topic").value = "#fff0f5";
+    document.getElementById("color-border").value = "#ff9a9e";
+    document.getElementById("color-divider").value = "#ffd1dc";
+    document.getElementById("color-detail").value = "#ffffff";
+    document.getElementById("border-radius").value = "0";
+    document.getElementById("cell-gap").value = "4";
+
+    document.querySelectorAll(".mandal-cell.core, .modal-cell.core").forEach(cell => {
+        cell.style.backgroundColor = "#ff9a9e";
     });
-    document.querySelectorAll('.mandal-cell').forEach(cell => {
-        cell.style.borderRadius = Math.max(0, e.target.value - 2) + 'px';
+    document.querySelectorAll(".mandal-cell.core textarea, .modal-cell.core textarea").forEach(cell => {
+        cell.style.color = "#ffffff";
     });
-});
-/* STEP 2 - 주제 목록 렌더링 (빈 주제도 번호 표시, 수정 가능) */
-function renderTopicButtons() {
-    const list = document.getElementById('topic-list');
-    list.innerHTML = '';
-    
-    for (let i = 0; i < 8; i++) {
-        const item = document.createElement('div');
-        item.className = 'topic-item';
-        if (mandalData.topics[i]) {
-            item.classList.add('filled');
-        }
-        
-        const input = document.createElement('input');
-        input.type = 'text';
-        input.className = 'topic-input';
-        input.value = mandalData.topics[i] || '';
-        input.placeholder = `주제 ${i + 1}`;
-        input.dataset.index = i;
-        
-        input.addEventListener('input', (e) => {
-            mandalData.topics[i] = e.target.value;
-            if (e.target.value) {
-                item.classList.add('filled');
-            } else {
-                item.classList.remove('filled');
-            }
-        });
-        
-        input.addEventListener('click', () => selectTopic(i));
-        
-        item.appendChild(input);
-        list.appendChild(item);
-    }
+    document.querySelectorAll(".mandal-cell.topic, .modal-cell.topic").forEach(cell => {
+        cell.style.backgroundColor = "#fff0f5";
+    });
+    document.querySelectorAll(".mandal-cell.topic textarea, .modal-cell.topic textarea").forEach(cell => {
+        cell.style.color = "#ff6b9d";
+    });
+    document.querySelectorAll(".mandal-section, .modal-grid").forEach(section => {
+        section.style.borderColor = "#ff9a9e";
+        section.style.background = "#ffd1dc";
+        section.style.borderRadius = "0px";
+    });
+    document.querySelectorAll(".mandal-cell:not(.core):not(.topic), .modal-cell:not(.core):not(.topic)").forEach(cell => {
+        cell.style.backgroundColor = "#ffffff";
+    });
+    document.querySelectorAll(".mandal-cell:not(.core):not(.topic) textarea, .modal-cell:not(.core):not(.topic) textarea").forEach(cell => {
+        cell.style.color = "#666666";
+    });
+    document.getElementById("mandal-grid").style.gap = "4px";
+    document.getElementById("radius-value").textContent = "0px";
+    document.getElementById("gap-value").textContent = "4px";
 }
 
-// 페이지 로드 시 단계 표시기 클릭 이벤트 및 초기 상태 설정
-document.addEventListener('DOMContentLoaded', () => {
-    // 단계 표시기 클릭 이벤트 등록
-    document.getElementById('step0-indicator').addEventListener('click', () => handleStepClick(0));
-    document.getElementById('step1-indicator').addEventListener('click', () => handleStepClick(1));
-    document.getElementById('step2-indicator').addEventListener('click', () => handleStepClick(2));
-    document.getElementById('step3-indicator').addEventListener('click', () => handleStepClick(3));
+// ========================================
+// 이미지 저장
+// ========================================
+function downloadImage() {
+    const container = document.getElementById('mandal-container');
     
-    // 초기 상태 업데이트
-    updateStepIndicators();
-});
+    html2canvas(container, {
+        backgroundColor: '#ffffff',
+        scale: 2,
+        logging: false,
+        useCORS: true
+    }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = `만다라트_${mandalData.core}_${new Date().toISOString().split('T')[0]}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    });
+}
