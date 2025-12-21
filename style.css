@@ -569,6 +569,8 @@ h1 {
     align-items: center;
     justify-content: center;
     padding: 20px;
+    overflow: hidden;
+    -webkit-overflow-scrolling: auto;
 }
 
 .modal.active {
@@ -582,7 +584,10 @@ h1 {
     max-width: 600px;
     width: 100%;
     max-height: 90vh;
-    overflow-y: auto;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
 .modal-header {
@@ -590,6 +595,7 @@ h1 {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
+    flex-shrink: 0;
 }
 
 .modal-header h3 {
@@ -605,6 +611,10 @@ h1 {
     border: 3px solid var(--color-primary);
     padding: 4px;
     border-radius: var(--border-radius-md);
+    flex-shrink: 0;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
 }
 
 .modal-cell {
@@ -708,8 +718,8 @@ h1 {
     }
 
     .design-panel.active {
-        max-height: 70vh !important;
-        padding: 20px !important;
+        max-height: 40vh !important;
+        padding: 15px !important;
         overflow-y: auto !important;
         display: flex !important;
     }
@@ -717,9 +727,9 @@ h1 {
     /* 디자인 패널 열릴 때 그리드 축소 */
     .design-panel.active ~ * .mandal-container,
     body:has(.design-panel.active) .mandal-container {
-        transform: scale(0.7);
+        transform: scale(0.85);
         transform-origin: top center;
-        margin-bottom: 20px;
+        margin-bottom: 10px;
         transition: transform 0.3s ease;
     }
 
@@ -733,36 +743,51 @@ h1 {
     }
 
     .modal {
-        padding: 10px;
+        padding: 0;
         align-items: center;
+        overflow: hidden;
     }
 
     .modal-content {
-        padding: 20px;
-        max-height: 80vh;
-        width: 95%;
-        margin: auto;
+        padding: 15px;
+        max-height: 85vh;
+        width: 92vw;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .modal-header {
+        flex-shrink: 0;
+        margin-bottom: 15px;
     }
 
     .modal-grid {
-        gap: 3px;
-        padding: 3px;
+        gap: 2px;
+        padding: 2px;
+        width: 100%;
+        flex-shrink: 0;
+        overflow: visible;
     }
 
     .modal-cell {
-        padding: 6px;
+        padding: 4px;
+        min-height: 0;
     }
 
     .modal-cell textarea {
-        font-size: 13px;
+        font-size: 11px;
+        line-height: 1.1;
+        touch-action: manipulation;
     }
 
     .modal-cell.core textarea {
-        font-size: 15px;
+        font-size: 13px;
     }
 
     .modal-cell.topic textarea {
-        font-size: 14px;
+        font-size: 12px;
     }
 }
 
@@ -972,24 +997,47 @@ h1 {
         font-size: 13px;
     }
 
+    .modal {
+        padding: 0;
+    }
+
     .modal-content {
-        padding: 15px;
-        width: 98%;
+        padding: 12px;
+        width: 95vw;
+        max-height: 90vh;
+    }
+
+    .modal-header {
+        margin-bottom: 10px;
     }
 
     .modal-header h3 {
-        font-size: 1.2em;
+        font-size: 1.1em;
+    }
+
+    .modal-grid {
+        gap: 1.5px;
+        padding: 1.5px;
+    }
+
+    .modal-cell {
+        padding: 3px;
     }
 
     .modal-cell textarea {
-        font-size: 11px;
+        font-size: 9px;
+        line-height: 1;
     }
 
     .modal-cell.core textarea {
-        font-size: 13px;
+        font-size: 11px;
     }
 
     .modal-cell.topic textarea {
-        font-size: 12px;
+        font-size: 10px;
+    }
+
+    .close-btn {
+        font-size: 28px;
     }
 }

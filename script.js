@@ -98,7 +98,7 @@ function setupEventListeners() {
                 // 그리드 축소
                 const container = document.getElementById('mandal-container');
                 if (container) {
-                    container.style.transform = 'scale(0.7)';
+                    container.style.transform = 'scale(0.85)';
                     container.style.transformOrigin = 'top center';
                     container.style.transition = 'transform 0.3s ease';
                 }
@@ -484,10 +484,20 @@ function openModal(sectionIdx) {
     }
 
     modal.classList.add('active');
+    // 모바일에서 body 스크롤 방지
+    if (window.innerWidth <= 1024) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+    }
 }
 
 function closeModal() {
     document.getElementById('zoom-modal').classList.remove('active');
+    // body 스크롤 복원
+    document.body.style.overflow = '';
+    document.body.style.position = '';
+    document.body.style.width = '';
 }
 
 function renderModalCenter(grid) {
