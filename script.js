@@ -1,25 +1,55 @@
 // 데이터 구조: 9x9 = 81칸
 const mandalData = {
-    core: '2026', // 중앙 핵심 목표
+    core: '', // 중앙 핵심 목표
     topics: Array(8).fill(''), // 중앙 8개 주제
     details: Array(8).fill(null).map(() => Array(8).fill('')) // 각 주제별 8개 세부 계획
 };
 
 let currentView = 'grid'; // 'grid' or 'list'
 let designPanelOpen = window.innerWidth > 1024; // 데스크톱은 기본 열림
+let isGoalSet = false; // 핵심 목표 설정 여부
 
 // ========================================
 // 초기화
 // ========================================
 document.addEventListener('DOMContentLoaded', () => {
+    // 시작 버튼 클릭
+    document.getElementById('start-btn').addEventListener('click', startPlanner);
+    
+    // 엔터키로도 시작 가능
+    document.getElementById('main-goal-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            startPlanner();
+        }
+    });
+});
+
+function startPlanner() {
+    const goalInput = document.getElementById('main-goal-input').value.trim();
+    
+    if (!goalInput) {
+        alert('핵심 목표를 입력해주세요!');
+        return;
+    }
+    
+    // 핵심 목표 저장
+    mandalData.core = goalInput;
+    isGoalSet = true;
+    
+    // 페이지 전환
+    document.getElementById('goal-step').style.display = 'none';
+    document.getElementById('main-content').style.display = 'flex';
+    document.getElementById('toggle-view').style.display = 'flex';
+    document.getElementById('toggle-design').style.display = 'flex';
+    
+    // 메인 페이지 렌더링
     renderMandalGrid();
     renderListView();
     setupEventListeners();
     
     const isMobile = window.innerWidth <= 1024;
     const panel = document.getElementById('design-panel');
-    
-    console.log('Init - isMobile:', isMobile); // 디버깅
     
     if (isMobile) {
         // 모바일: 기본 숨김 (active 클래스 없음)
@@ -32,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
         panel.style.display = 'flex';
         document.getElementById('toggle-design').classList.add('active');
     }
-});
+}
 
 // ========================================
 // 이벤트 리스너 설정

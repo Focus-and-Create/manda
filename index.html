@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>만다라트 플래너</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -12,14 +12,14 @@
     <div class="header-section">
         <h1>만다라트 플래너</h1>
         <div class="controls">
-            <button class="icon-btn" id="toggle-view" title="목록 보기">
+            <button class="icon-btn" id="toggle-view" title="목록 보기" style="display: none;">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <line x1="3" y1="6" x2="21" y2="6"></line>
                     <line x1="3" y1="12" x2="21" y2="12"></line>
                     <line x1="3" y1="18" x2="21" y2="18"></line>
                 </svg>
             </button>
-            <button class="icon-btn" id="toggle-design" title="디자인 패널">
+            <button class="icon-btn" id="toggle-design" title="디자인 패널" style="display: none;">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="3"></circle>
                     <path d="M12 1v6m0 6v6m8.66-11.66l-4.24 4.24m-4.24 4.24L7.34 19.66M23 12h-6m-6 0H1m19.66 8.66l-4.24-4.24m-4.24-4.24L7.34 7.34"></path>
@@ -28,7 +28,16 @@
         </div>
     </div>
 
-    <div class="main-content">
+    <!-- Step 0: 핵심 목표 입력 페이지 -->
+    <div class="goal-step" id="goal-step">
+        <div class="goal-input-wrapper">
+            <h2>2026년, 당신의 핵심 목표는?</h2>
+            <textarea id="main-goal-input" maxlength="35" placeholder="핵심 목표를 입력하세요"></textarea>
+            <button class="btn btn-primary btn-large" id="start-btn">시작하기 →</button>
+        </div>
+    </div>
+
+    <div class="main-content" id="main-content" style="display: none;">
         <!-- 81칸 만다라트 그리드 -->
         <div class="mandal-container" id="mandal-container">
             <div class="mandal-grid" id="mandal-grid">
@@ -139,6 +148,6 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="./script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
