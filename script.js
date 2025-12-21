@@ -16,20 +16,21 @@ document.addEventListener('DOMContentLoaded', () => {
     renderListView();
     setupEventListeners();
     
-    // 데스크톱에서는 디자인 패널 기본 표시
-    if (window.innerWidth > 1024) {
-        designPanelOpen = true;
-        const panel = document.getElementById('design-panel');
-        if (panel) {
-            panel.style.display = 'flex';
-        }
-        document.getElementById('toggle-design').classList.add('active');
-    } else {
+    const isMobile = window.innerWidth <= 1024;
+    const panel = document.getElementById('design-panel');
+    
+    console.log('Init - isMobile:', isMobile); // 디버깅
+    
+    if (isMobile) {
+        // 모바일: 기본 숨김 (active 클래스 없음)
         designPanelOpen = false;
-        const panel = document.getElementById('design-panel');
-        if (panel) {
-            panel.style.display = 'none';
-        }
+        panel.classList.remove('active');
+        panel.style.display = 'block'; // display는 block으로 유지
+    } else {
+        // 데스크톱: 기본 표시
+        designPanelOpen = true;
+        panel.style.display = 'flex';
+        document.getElementById('toggle-design').classList.add('active');
     }
 });
 
@@ -47,8 +48,23 @@ function setupEventListeners() {
     document.getElementById('toggle-design').addEventListener('click', () => {
         const panel = document.getElementById('design-panel');
         const btn = document.getElementById('toggle-design');
+        const isMobile = window.innerWidth <= 1024;
         
-        if (window.innerWidth > 1024) {
+        console.log('Toggle clicked, isMobile:', isMobile); // 디버깅
+        
+        if (isMobile) {
+            // 모바일/태블릿: active 클래스로 토글
+            const isActive = panel.classList.contains('active');
+            console.log('Current active state:', isActive); // 디버깅
+            
+            if (isActive) {
+                panel.classList.remove('active');
+                btn.classList.remove('active');
+            } else {
+                panel.classList.add('active');
+                btn.classList.add('active');
+            }
+        } else {
             // 데스크톱: display로 토글
             designPanelOpen = !designPanelOpen;
             if (designPanelOpen) {
@@ -58,28 +74,19 @@ function setupEventListeners() {
                 panel.style.display = 'none';
                 btn.classList.remove('active');
             }
-        } else {
-            // 모바일/태블릿: active 클래스로 토글
-            const isActive = panel.classList.contains('active');
-            if (isActive) {
-                panel.classList.remove('active');
-                btn.classList.remove('active');
-            } else {
-                panel.classList.add('active');
-                btn.classList.add('active');
-            }
         }
     });
 
     document.getElementById('close-design').addEventListener('click', () => {
         const panel = document.getElementById('design-panel');
         const btn = document.getElementById('toggle-design');
+        const isMobile = window.innerWidth <= 1024;
         
-        if (window.innerWidth > 1024) {
+        if (isMobile) {
+            panel.classList.remove('active');
+        } else {
             designPanelOpen = false;
             panel.style.display = 'none';
-        } else {
-            panel.classList.remove('active');
         }
         btn.classList.remove('active');
     });

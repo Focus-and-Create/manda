@@ -601,52 +601,63 @@ h1 {
 ======================================== */
 @media (max-width: 1024px) {
     .container {
-        min-height: auto;
-        height: auto;
+        min-height: auto !important;
+        height: auto !important;
+        padding: 15px;
     }
 
     .main-content {
-        flex-direction: column;
-        max-height: none;
-        min-height: auto;
+        flex-direction: column !important;
+        max-height: none !important;
+        min-height: auto !important;
+        height: auto !important;
     }
 
     .mandal-container,
     .list-view {
-        flex: none;
-        width: 100%;
-        min-height: 400px;
-        overflow: visible;
+        flex: none !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        margin-bottom: 80px;
     }
 
     .mandal-grid {
         max-width: 100%;
+        width: 100%;
     }
 
     .design-panel {
-        width: 100%;
-        max-height: 0;
-        overflow: hidden;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        top: auto;
-        border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
-        z-index: 900;
-        padding: 0;
+        width: 100% !important;
+        max-height: 0 !important;
+        height: auto !important;
+        overflow: hidden !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0 !important;
+        z-index: 900 !important;
+        padding: 0 !important;
+        margin: 0 !important;
         box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+        background: var(--color-white) !important;
+        display: block !important;
+        flex-direction: column;
     }
 
     .design-panel.active {
-        max-height: 70vh;
-        padding: 20px;
-        overflow-y: auto;
-        display: flex;
+        max-height: 70vh !important;
+        padding: 20px !important;
+        overflow-y: auto !important;
+        display: flex !important;
     }
 
     .close-btn {
-        display: block;
+        display: block !important;
     }
 }
 
@@ -656,39 +667,52 @@ h1 {
     }
 
     .container {
-        padding: 15px;
+        padding: 10px;
+    }
+
+    .main-content {
+        gap: 15px;
     }
 
     .mandal-container {
         padding: 10px;
-        min-height: 350px;
+        width: 100% !important;
+        height: auto !important;
     }
 
     .mandal-grid {
         max-width: 100%;
-        gap: 3px;
+        width: 100%;
+        gap: 2px;
+        height: auto;
     }
 
     .mandal-section {
-        gap: 1.5px;
-        padding: 1.5px;
+        gap: 1px;
+        padding: 1px;
+    }
+
+    .mandal-cell {
+        padding: 1px;
     }
 
     .mandal-cell textarea {
-        font-size: 9px;
-        padding: 2px;
+        font-size: 8px;
+        padding: 1px;
+        line-height: 1.1;
     }
 
     .mandal-cell.core textarea {
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .mandal-cell.topic textarea {
-        font-size: 10px;
+        font-size: 9px;
     }
 
     .theme-presets {
         grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
     }
 
     .list-details {
@@ -697,71 +721,96 @@ h1 {
     }
 
     .zoom-icon {
-        width: 20px;
-        height: 20px;
-        font-size: 12px;
+        width: 18px;
+        height: 18px;
+        font-size: 11px;
+    }
+
+    .color-row {
+        flex-wrap: wrap;
+    }
+
+    .color-row .customize-section {
+        flex: 1 1 45%;
     }
 }
 
 @media (max-width: 480px) {
     .container {
-        padding: 10px;
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 1.2em;
     }
 
     .icon-btn {
-        width: 40px;
-        height: 40px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .icon-btn svg {
+        width: 18px;
+        height: 18px;
     }
 
     .mandal-container {
-        padding: 8px;
-        min-height: 300px;
+        padding: 6px;
     }
 
     .mandal-grid {
-        gap: 2px;
+        gap: 1.5px;
     }
 
     .mandal-section {
-        gap: 1px;
-        padding: 1px;
+        gap: 0.5px;
+        padding: 0.5px;
         border-width: 1px;
     }
 
     .mandal-cell {
-        padding: 2px;
+        padding: 1px;
+        min-height: 0;
     }
 
     .mandal-cell textarea {
-        font-size: 7px;
-        padding: 1px;
+        font-size: 6.5px;
+        padding: 0.5px;
+        line-height: 1;
     }
 
     .mandal-cell.core textarea {
-        font-size: 9px;
-    }
-
-    .mandal-cell.topic textarea {
         font-size: 8px;
     }
 
+    .mandal-cell.topic textarea {
+        font-size: 7px;
+    }
+
     .modal-content {
-        padding: 20px;
+        padding: 15px;
+        margin: 10px;
     }
 
     .modal-cell textarea {
-        font-size: 14px;
+        font-size: 12px;
     }
 
     .theme-presets {
         grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
     }
 
     .zoom-icon {
-        width: 18px;
-        height: 18px;
-        font-size: 11px;
-        top: 2px;
-        right: 2px;
+        width: 16px;
+        height: 16px;
+        font-size: 10px;
+        top: 1px;
+        right: 1px;
+    }
+
+    .btn {
+        padding: 10px;
+        font-size: 13px;
     }
 }
