@@ -45,12 +45,12 @@ function setupEventListeners() {
 
     // 디자인 패널 토글
     document.getElementById('toggle-design').addEventListener('click', () => {
-        designPanelOpen = !designPanelOpen;
         const panel = document.getElementById('design-panel');
         const btn = document.getElementById('toggle-design');
         
         if (window.innerWidth > 1024) {
             // 데스크톱: display로 토글
+            designPanelOpen = !designPanelOpen;
             if (designPanelOpen) {
                 panel.style.display = 'flex';
                 btn.classList.add('active');
@@ -59,18 +59,24 @@ function setupEventListeners() {
                 btn.classList.remove('active');
             }
         } else {
-            // 모바일: active 클래스로 토글
-            panel.classList.toggle('active');
-            btn.classList.toggle('active');
+            // 모바일/태블릿: active 클래스로 토글
+            const isActive = panel.classList.contains('active');
+            if (isActive) {
+                panel.classList.remove('active');
+                btn.classList.remove('active');
+            } else {
+                panel.classList.add('active');
+                btn.classList.add('active');
+            }
         }
     });
 
     document.getElementById('close-design').addEventListener('click', () => {
-        designPanelOpen = false;
         const panel = document.getElementById('design-panel');
         const btn = document.getElementById('toggle-design');
         
         if (window.innerWidth > 1024) {
+            designPanelOpen = false;
             panel.style.display = 'none';
         } else {
             panel.classList.remove('active');

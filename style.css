@@ -29,6 +29,7 @@ body {
     font-family: Pretendard, -apple-system, sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
+    overflow-y: auto;
 }
 
 /* ========================================
@@ -599,8 +600,27 @@ h1 {
    모바일 반응형
 ======================================== */
 @media (max-width: 1024px) {
+    .container {
+        min-height: auto;
+        height: auto;
+    }
+
     .main-content {
         flex-direction: column;
+        max-height: none;
+        min-height: auto;
+    }
+
+    .mandal-container,
+    .list-view {
+        flex: none;
+        width: 100%;
+        min-height: 400px;
+        overflow: visible;
+    }
+
+    .mandal-grid {
+        max-width: 100%;
     }
 
     .design-panel {
@@ -615,21 +635,18 @@ h1 {
         border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
         z-index: 900;
         padding: 0;
+        box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
     }
 
     .design-panel.active {
         max-height: 70vh;
         padding: 20px;
         overflow-y: auto;
+        display: flex;
     }
 
     .close-btn {
         display: block;
-    }
-
-    .mandal-container,
-    .list-view {
-        margin-bottom: 20px;
     }
 }
 
@@ -638,8 +655,28 @@ h1 {
         font-size: 1.4em;
     }
 
+    .container {
+        padding: 15px;
+    }
+
+    .mandal-container {
+        padding: 10px;
+        min-height: 350px;
+    }
+
+    .mandal-grid {
+        max-width: 100%;
+        gap: 3px;
+    }
+
+    .mandal-section {
+        gap: 1.5px;
+        padding: 1.5px;
+    }
+
     .mandal-cell textarea {
         font-size: 9px;
+        padding: 2px;
     }
 
     .mandal-cell.core textarea {
@@ -658,6 +695,12 @@ h1 {
         grid-template-columns: 1fr;
         padding-left: 0;
     }
+
+    .zoom-icon {
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -670,16 +713,36 @@ h1 {
         height: 40px;
     }
 
+    .mandal-container {
+        padding: 8px;
+        min-height: 300px;
+    }
+
+    .mandal-grid {
+        gap: 2px;
+    }
+
+    .mandal-section {
+        gap: 1px;
+        padding: 1px;
+        border-width: 1px;
+    }
+
+    .mandal-cell {
+        padding: 2px;
+    }
+
     .mandal-cell textarea {
-        font-size: 8px;
+        font-size: 7px;
+        padding: 1px;
     }
 
     .mandal-cell.core textarea {
-        font-size: 10px;
+        font-size: 9px;
     }
 
     .mandal-cell.topic textarea {
-        font-size: 9px;
+        font-size: 8px;
     }
 
     .modal-content {
@@ -692,5 +755,13 @@ h1 {
 
     .theme-presets {
         grid-template-columns: repeat(4, 1fr);
+    }
+
+    .zoom-icon {
+        width: 18px;
+        height: 18px;
+        font-size: 11px;
+        top: 2px;
+        right: 2px;
     }
 }
