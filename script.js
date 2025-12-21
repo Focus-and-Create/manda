@@ -90,9 +90,18 @@ function setupEventListeners() {
             if (isActive) {
                 panel.classList.remove('active');
                 btn.classList.remove('active');
+                // 그리드 원래 크기로
+                document.getElementById('mandal-container').style.transform = 'scale(1)';
             } else {
                 panel.classList.add('active');
                 btn.classList.add('active');
+                // 그리드 축소
+                const container = document.getElementById('mandal-container');
+                if (container) {
+                    container.style.transform = 'scale(0.7)';
+                    container.style.transformOrigin = 'top center';
+                    container.style.transition = 'transform 0.3s ease';
+                }
             }
         } else {
             // 데스크톱: display로 토글
@@ -114,6 +123,8 @@ function setupEventListeners() {
         
         if (isMobile) {
             panel.classList.remove('active');
+            // 그리드 원래 크기로
+            document.getElementById('mandal-container').style.transform = 'scale(1)';
         } else {
             designPanelOpen = false;
             panel.style.display = 'none';
